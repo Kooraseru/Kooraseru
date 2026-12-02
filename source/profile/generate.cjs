@@ -6,7 +6,7 @@ const generate = function(library,avatar){
  const queue=[];const module={exports:{}};const win={};new Function("module","window","Math","setTimeout","clearTimeout","requestAnimationFrame","cancelAnimationFrame",library)(module,win,math,cb=>{queue.push(cb);return queue.length},()=>{},undefined,undefined);
  const colors=["#e6ae64","#ad94d5","#db858e","#a3b27d","#82aade"];const styles=[],shapes=[];
  for(let i=0;i<40;i++){const side=i%2;const color=colors[i%colors.length];let samples=[];const ctx={clearRect(){},beginPath(){},closePath(){},fill(){},ellipse(x,y,rx,ry,rotation){samples.push({x,y,rotation});}};const canvas={width,height,getContext:()=>ctx};const fire=module.exports.create(canvas,{resize:false,useWorker:false});fire({particleCount:1,angle:side?135:45,spread:45,startVelocity:19,decay:.945,gravity:.48,ticks,scalar:.7,shapes:["circle"],colors:[color],origin:{x:side?.955:.045,y:.9}});let n=0;while(queue.length&&n++<ticks+3)queue.shift()();if(samples.length!==ticks)throw Error(`Unexpected canvas-confetti sample count ${samples.length}`);const keys=samples.filter((_,j)=>j%10===0||j===samples.length-1).map(p=>{const j=samples.indexOf(p);return `${(100*j/(ticks-1)).toFixed(2)}%{transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${(p.rotation*180/Math.PI).toFixed(1)}deg);opacity:${Math.min(1,(ticks-1-j)/25).toFixed(2)}}`}).join("");styles.push(`@keyframes p${i}{${keys}}`);const shape=i%3===0?`<circle r="2.5" fill="${color}"/>`:`<rect x="-2.3" y="-4" width="4.6" height="8" rx=".7" fill="${color}"/>`;shapes.push(`<g class="particle" style="animation:p${i} 2.5s linear ${(-((i*0.317)%2.5)).toFixed(3)}s infinite">${shape}</g>`);}
- const greetings=["My little superstars","My little hard-shelled hamburgers","My little ironclad waffle cones","My meowing milkmaids","My candy hearts and paper flowers","Mismatched cash piano","My little rubber baby buggy bumpers","My little cattywampus cucumbers","My little fortune / fruit cakes"];
+ const greetings=["My little superstars","My little hard-shelled hamburgers","My little ironclad waffle cones","My meowing milkmaids","My candy hearts and paper flowers","Mismatched cash piano","My little rubber baby buggy bumpers","My little cattywampus cucumbers","My little fortune / fruit cakes","Skibidi Sigmas"];
  for(let i=greetings.length-1;i>0;i--){const j=Math.floor(math.random()*(i+1));[greetings[i],greetings[j]]=[greetings[j],greetings[i]];}
  const duration=greetings.length*5;
  const greetingMarkup=greetings.map((phrase,i)=>`<text class="greeting${i===0?' first':''}" style="animation-delay:${i*5-duration}s" x="400" y="143" font-size="26" font-weight="700" fill="#f4f4f5">hello, ${phrase.charAt(0).toLowerCase()+phrase.slice(1)}!</text>`).join("\n ");
@@ -21,7 +21,7 @@ const generate = function(library,avatar){
  <style>
   ${styles.join("\n  ")}
   .greeting{opacity:0;animation:greeting ${duration}s linear infinite}
-  @keyframes greeting{0%{opacity:0}1%{opacity:1}10%{opacity:1}11.1111%,100%{opacity:0}}
+  @keyframes greeting{0%{opacity:0}${(0.25/duration*100).toFixed(4)}%{opacity:1}${(4.75/duration*100).toFixed(4)}%{opacity:1}${(5/duration*100).toFixed(4)}%,100%{opacity:0}}
   @media (prefers-reduced-motion:reduce){.particle,.greeting{display:none}.greeting.first{display:block;animation:none;opacity:1}}
   text{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-anchor:middle}
  </style>
