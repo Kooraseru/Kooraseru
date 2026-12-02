@@ -1,84 +1,149 @@
-# Template
+<!-- Profile header -->
+<div align="center">
+  <img src="content/images/profile/welcome.svg" width="100%" alt="hoi!! i'm kooraseru — computer science and computer engineering student; i make software. sometimes it even works.">
+</div>
 
-A reusable development workspace for applications, packages, and Luau projects. GitHub Actions runs the pipeline directly; no separate scheduler, generated workflow, or legacy scheduler installation is required.
+<div align="center">
+  <!-- Sponsor -->
+  <a href="https://github.com/sponsors/Kooraseru"><img alt="sponsor" src="https://shieldcn.dev/badge/sponsor-pay%204%20colleg-d92f45.svg?variant=secondary&amp;color=d92f45&amp;logo=githubsponsors"></a>
+  <!-- Website -->
+  <a href="https://kooraseru.com"><img alt="website" src="https://shieldcn.dev/badge/website-look%20at%20my%20stuff-79a9d7.svg?variant=secondary&amp;color=79a9d7&amp;logo=lu%3AGlobe"></a>
+  <!-- GitHub organization -->
+  <a href="https://github.com/Kooraseru-Hub"><img alt="organization" src="https://shieldcn.dev/badge/github-more%20stuff-9572c9.svg?variant=secondary&amp;color=9572c9&amp;logo=github"></a>
+</div>
 
-## Get started
+---
 
-See the [new-package checklist](config/projects/START-HERE.md) for product setup, rulesets, shared credentials, and first-publication verification.
+## about me
 
-1. Create a repository using [Template](https://github.com/Kooraseru-Hub/Template), clone it, and install Node.js 24 and Git.
-2. Run the readiness check and dependency setup:
+i'm currently pursuing two degrees in computer science and computer engineering. i build client software, open-source developer tools, backend systems, and cross-platform applications from design through delivery.
 
-   ```sh
-   node .github/components/quality/setup/readiness.cjs
-   node dependencies/packages/core/dependencyLoader/index.ts
-   ```
+most of what i make is <mark>free and open source</mark>. my business model is apparently to spend money making things and then give them away.
 
-3. Replace the example source and host contracts in `source/`. Remove unused demonstration host contracts and package records; the matrix automatically skips native builds for pure libraries. See the new-package checklist.
-4. Run local checks or push a PR:
+<sub>this is why the computer science student is not also a business student.</sub>
 
-   ```sh
-   node dependencies/packages/checks/preflightChecker/index.ts
-   node dependencies/packages/checks/preflightChecker/index.ts --rules
-   node dependencies/packages/checks/testSuites/run.cjs
-   ```
+## things i've made
 
-The example Windows builds use Docker. For local host builds, run `node dependencies/packages/core/dependencyLoader/index.ts --exec luau.lute run .github/components/source/build/run.luau`. Local Actions emulation uses the optional `act` task; hosted Windows tests require their native runners.
+| project | what it does |
+| :--- | :--- |
+| [registry](https://github.com/Kooraseru-Hub/Registry) | typed module lookup for roblox luau |
+| [networker](https://github.com/Kooraseru-Hub/Networker) | networking and serialization for roblox |
+| [documentation](https://github.com/Kooraseru-Hub/Documentation) | a creator hub-style documentation renderer |
+| [ci-packages](https://github.com/Kooraseru-Hub/CI-Packages) | reusable ci and release tooling |
+| [vscode-editor-columns](https://github.com/Kooraseru/vscode-editor-columns) | workbench and editor customization |
+| [clinical trials lookup](https://github.com/Kooraseru/Clinical-Trials-Lookup) | clinical-trials data tooling |
 
-## GitHub Actions
+<sub>there's more on [my website](https://kooraseru.com). i have a problem.</sub>
 
-- **CI:** read-only checks, host builds and tests, documentation, distribution staging, and a final `CI Required` check.
-- **Publish:** select `rehearse`, `releases`, `branches`, `pages`, `storage`, `roblox`, or `devforum` from Run workflow. Rehearsal never writes externally. Real publication requires an explicit selection on the default branch.
-- **Maintenance:** validate or reconcile labels and planned milestones.
-- **PR Results:** trusted review comments and Cloudflare preview publication from completed CI artifacts. Closing a PR retires its preview.
+## things i use
 
-The shared renderer is pinned independently from [Documentation](https://github.com/Kooraseru-Hub/Documentation); visual parity development and its fixtures live there, not in consumer repositories. Reusable release, branch and documentation preview actions are pinned directly to reviewed commits of [CI-Packages](https://github.com/Kooraseru-Hub/CI-Packages). They are independent packages, not a scheduler.
+<details open>
+<summary><strong>languages &amp; formats</strong></summary>
 
-For real publication, configure a protected `ci-publication` environment restricted to the authored default branch. Pages uses the `github-pages` environment and **Settings → Pages → Source: GitHub Actions**. Cloudflare previews use the separate `ci-preview-cloudflare` environment. Ordinary CI requires no publishing secrets.
+<div align="center">
+  <p><strong>systems programming</strong></p>
+  <img alt="Rust" src="https://shieldcn.dev/badge/rust-language-ce422b.svg?variant=secondary&amp;logo=rust&amp;color=ce422b">
+  <img alt="C" src="https://shieldcn.dev/badge/c-language-a8b9cc.svg?variant=secondary&amp;logo=c&amp;color=a8b9cc">
+  <img alt="C++" src="https://shieldcn.dev/badge/c%2b%2b-language-00599c.svg?variant=secondary&amp;logo=cplusplus&amp;color=00599c">
+  <img alt="Zig" src="https://shieldcn.dev/badge/zig-language-f7a41d.svg?variant=secondary&amp;logo=zig&amp;color=f7a41d">
+</div>
 
-## Configuration
+<div align="center">
+  <p><strong>application and scripting</strong></p>
+  <img alt="C#" src="https://shieldcn.dev/badge/c%23-language-512bd4.svg?variant=secondary&amp;logo=csharp&amp;color=512bd4">
+  <img alt="Java" src="https://shieldcn.dev/badge/java-language-ed8b00.svg?variant=secondary&amp;logo=openjdk&amp;color=ed8b00">
+  <img alt="Python" src="https://shieldcn.dev/badge/python-language-3776ab.svg?variant=secondary&amp;logo=python&amp;color=3776ab">
+  <img alt="Luau" src="https://shieldcn.dev/badge/luau-language-00a2ff.svg?variant=secondary&amp;logo=luau&amp;color=00a2ff">
+  <img alt="Lua" src="https://shieldcn.dev/badge/lua-language-2c2d72.svg?variant=secondary&amp;logo=lua&amp;color=2c2d72">
+</div>
 
-| Path | Purpose |
-| --- | --- |
-| `.github/workflows/` | Native workflow and job definitions |
-| `dependencies/dependencies.json` and `dependencies/dependencies.lock` | Workspace tools and pinned dependencies |
-| `source/` | Project and host definitions |
-| `rules/` | Generated view of the pinned [organization rulebook](https://github.com/Kooraseru-Hub/.github/tree/main/rules); configure local severity and settings in `.vscode/config/rules.json` |
-| `config/publishing/releases/settings.json` | Shared release settings |
-| `releases/` | Version records and release notes |
-| `config/branches/` | Generated branch source globs |
-| `content/docs/` and `content/images/` | This project's Astro documentation and assets |
+<div align="center">
+  <p><strong>web and data</strong></p>
+  <img alt="TypeScript" src="https://shieldcn.dev/badge/typescript-language-3178c6.svg?variant=secondary&amp;logo=typescript&amp;color=3178c6">
+  <img alt="JavaScript" src="https://shieldcn.dev/badge/javascript-language-f7df1e.svg?variant=secondary&amp;logo=javascript&amp;color=f7df1e">
+  <img alt="SQL" src="https://shieldcn.dev/badge/sql-language-336791.svg?variant=secondary&amp;logo=postgresql&amp;color=336791">
+  <img alt="HTML" src="https://shieldcn.dev/badge/html-language-e34f26.svg?variant=secondary&amp;logo=html5&amp;color=e34f26">
+  <img alt="CSS" src="https://shieldcn.dev/badge/css-language-1572b6.svg?variant=secondary&amp;logo=css&amp;color=1572b6">
+  <img alt="Super" src="https://shieldcn.dev/badge/super-language-7c3aed.svg?variant=secondary&amp;logo=false&amp;color=7c3aed">
+  <img alt="MCSS" src="https://shieldcn.dev/badge/mcss-language-2563eb.svg?variant=secondary&amp;logo=false&amp;color=2563eb">
+</div>
 
-Edit the workflow and commands for the consuming project rather than conforming to a protected template layout. The package staging fixtures do not implement a registry-specific publisher.
+<div align="center">
+  <p><strong>data and documentation formats</strong></p>
+  <img alt="TOML" src="https://shieldcn.dev/badge/toml-format-9c4221.svg?variant=secondary&amp;logo=toml&amp;color=9c4221">
+  <img alt="JSON" src="https://shieldcn.dev/badge/json-format-444444.svg?variant=secondary&amp;logo=json&amp;color=444444">
+  <img alt="Markdown" src="https://shieldcn.dev/badge/markdown-format-111111.svg?variant=secondary&amp;logo=markdown&amp;color=111111">
+</div>
 
-### Documentation and reports
+</details>
 
-Configure the shared renderer in `config/publishing/pages/main.json` and `navigation.json`. Authored pages stay in `content/docs/`; repository templates are excluded from the site. The native API index, YAML references and generated release notes demonstrate the same renderer used by Registry. Build locally with:
+<details>
+<summary><strong>systems, runtimes &amp; tools</strong></summary>
 
-```sh
-node .github/components/documentation/pages/build/run.cjs
-```
+<div align="center">
+  <p><strong>systems and runtimes</strong></p>
+  <img alt="Linux" src="https://shieldcn.dev/badge/linux-system-fcc624.svg?variant=secondary&amp;logo=linux&amp;color=fcc624">
+  <img alt="Windows" src="https://shieldcn.dev/badge/windows-system-0078d4.svg?variant=secondary&amp;logo=windows&amp;color=0078d4">
+  <img alt="WebAssembly" src="https://shieldcn.dev/badge/webassembly-runtime-654ff0.svg?variant=secondary&amp;logo=webassembly&amp;color=654ff0">
+  <img alt="Bun" src="https://shieldcn.dev/badge/bun-runtime-fbf0df.svg?variant=secondary&amp;logo=bun&amp;color=fbf0df">
+  <img alt="Roblox" src="https://shieldcn.dev/badge/roblox-platform-111111.svg?variant=secondary&amp;logo=roblox&amp;color=111111">
+</div>
 
-PR and execution reports use the organization's badge configuration and selected theme. See [report configuration](config/reports/README.md). For optional persistent storage, see [storage setup](config/publishing/storage/README.md).
+<div align="center">
+  <p><strong>development tools</strong></p>
+  <img alt="Git" src="https://shieldcn.dev/badge/git-tool-f05032.svg?variant=secondary&amp;logo=git&amp;color=f05032">
+  <img alt="GitHub" src="https://shieldcn.dev/badge/github-tool-181717.svg?variant=secondary&amp;logo=github&amp;color=181717">
+  <img alt="GitHub Actions" src="https://shieldcn.dev/badge/github_actions-tool-2088ff.svg?variant=secondary&amp;logo=githubactions&amp;color=2088ff">
+  <img alt="VS Code" src="https://shieldcn.dev/badge/vs_code-tool-007acc.svg?variant=secondary&amp;logo=visualstudiocode&amp;color=007acc">
+  <img alt="Visual Studio" src="https://shieldcn.dev/badge/visual_studio-tool-5c2d91.svg?variant=secondary&amp;logo=visualstudio&amp;color=5c2d91">
+  <img alt="CMake" src="https://shieldcn.dev/badge/cmake-tool-064f8c.svg?variant=secondary&amp;logo=cmake&amp;color=064f8c">
+  <img alt="Qt 6" src="https://shieldcn.dev/badge/qt_6-tool-41cd52.svg?variant=secondary&amp;logo=qt&amp;color=41cd52">
+  <img alt="Postman" src="https://shieldcn.dev/badge/postman-tool-ff6c37.svg?variant=secondary&amp;logo=postman&amp;color=ff6c37">
+  <img alt="REDCap" src="https://shieldcn.dev/badge/redcap-tool-9d2235.svg?variant=secondary&amp;logo=false&amp;color=9d2235">
+</div>
 
-## Editor and updates
+<div align="center">
+  <p><strong>databases</strong></p>
+  <img alt="PostgreSQL" src="https://shieldcn.dev/badge/postgresql-database-4169e1.svg?variant=secondary&amp;logo=postgresql&amp;color=4169e1">
+  <img alt="MySQL" src="https://shieldcn.dev/badge/mysql-database-4479a1.svg?variant=secondary&amp;logo=mysql&amp;color=4479a1">
+</div>
 
-Install [Workbench Bridge](https://github.com/Kooraseru/workbench-bridge) for dependency setup, Preflight and rule diagnostics. Edit `.vscode/config/workflow.json` to customize the commands. Update workspace dependencies with the loader's `--update-lock` option and commit the manifest and lock together.
+</details>
 
-Check available Template releases using `node .github/components/quality/template-updates/version.cjs`. Updates are advisory; they do not overwrite project files.
+## questionable financial decisions
 
-See [CI implementation](.github/components/README.md), [workspace dependencies](dependencies/README.md), and [documentation](content/docs/index.md).
+<div align="center">
+  <p>thank u to everyone who has helped me pursu higher education!!</p>
+  <!-- Historical public sponsors; do not remove when a sponsorship expires. -->
+  <a href="https://github.com/rowboat85e-collab"><img alt="rowboat85e-collab" title="rowboat85e-collab" src="https://wsrv.nl/?url=github.com%2Frowboat85e-collab.png%3Fsize%3D128&amp;w=96&amp;h=96&amp;fit=cover&amp;mask=circle&amp;output=png" width="48" height="48"></a>
+  <a href="https://github.com/kaefcodes"><img alt="kaefcodes" title="kaefcodes" src="https://wsrv.nl/?url=github.com%2Fkaefcodes.png%3Fsize%3D128&amp;w=96&amp;h=96&amp;fit=cover&amp;mask=circle&amp;output=png" width="48" height="48"></a>
+  <p><sub>all-time public sponsors</sub></p>
+</div>
 
-The comparison specimens adapt the [Roblox Creator Hub source](https://github.com/Roblox/creator-docs/tree/47ec857d6a0805124d089d3a2f68d970ccbf70d0) under its CC BY 4.0 and MIT licenses. [Attribution and licenses](content/images/reference-sources/ATTRIBUTION.txt).
+<div align="center">
+  <!-- Sponsor -->
+  <a href="https://github.com/sponsors/Kooraseru"><img alt="sponsor" src="https://shieldcn.dev/badge/sponsor-plz%20im%20broke-d92f45.svg?variant=secondary&amp;color=d92f45&amp;logo=githubsponsors"></a>
+</div>
 
-## Publication configuration contracts
+## activity
 
-The [schemas directory](schemas/README.md) contains local pinned contracts. New projects can begin authoring a [DevForum topic](content/devforum/main/topic.md) without a topic ID. Its disabled destination configuration is in [config/publishing/devforum/main.json](config/publishing/devforum/main.json). The disabled [Roblox example](config/publishing/roblox/example.json) declares a model source and optional asset ID. Replace the example source path before enabling. These targets are disabled by default. Enable an existing model or first-post destination, then use Publish with the corresponding target. Live external writes require explicit confirmation and a protected default-branch dispatch. See [external publication](config/publishing/EXTERNAL.md). Credentials belong to protected environments or explicitly selected organization secrets, not JSON files.
+<div align="center">
+  <img alt="github commit history" src="https://shieldcn.dev/chart/github/commits/kooraseru.svg?theme=purple&amp;bg=transparent&amp;border=false&amp;logo=false" width="100%">
+</div>
 
-### Organization credentials and temporary documentation previews
+---
 
-Template now lives at `Kooraseru-Hub/Template`. The automatic same-repository PR preview build is credential-free; the trusted default-branch PR Results workflow deploys the verified artifact to the configured Cloudflare Pages Direct Upload project and retires the alias when the PR closes. Manual branch preview builds use the same upstream Documentation renderer. Consumers share the organization preview project through `config/targets.toml`; the preview publisher scopes aliases and routes by repository identity.
+<div align="center">
+  <!-- Discord -->
+  <a href="https://discord.com/users/584894715917369349"><img alt="discord" src="https://shieldcn.dev/badge/discord-bother%20me-5865f2.svg?variant=secondary&amp;color=5865f2&amp;logo=discord"></a>
+  <!-- X -->
+  <a href="https://x.com/Kooraseru"><img alt="x" src="https://shieldcn.dev/badge/x-observe%20me-484f58.svg?variant=secondary&amp;color=484f58&amp;logo=x"></a>
+  <!-- YouTube -->
+  <a href="https://www.youtube.com/@Kooraseru"><img alt="youtube" src="https://shieldcn.dev/badge/youtube-watch%20stuff-c94c46.svg?variant=secondary&amp;color=c94c46&amp;logo=youtube"></a>
+  <!-- Roblox -->
+  <a href="https://devforum.roblox.com/u/kooraseru/summary"><img alt="roblox devforum" src="https://shieldcn.dev/badge/devforum-read%20my%20yapping-79a9d7.svg?variant=secondary&amp;color=79a9d7&amp;logo=roblox"></a>
+</div>
 
-The preview publisher reads organization secret `CLOUDFLARE_PAGES_API_TOKEN` and variable `CLOUDFLARE_ACCOUNT_ID` in its credential-bearing step. The internal Wrangler variable remains `CLOUDFLARE_API_TOKEN`. Give the token access to the intended Pages account. The organization App uses `APP_ID` and `APP_PRIVATE_KEY` through the official pinned `actions/create-github-app-token` action. After successful default-branch CI, a separate trusted job verifies the repository-scoped metadata-only installation token; the official action automatically revokes it at job completion. Inline code reviews use their own repository-scoped App token (Actions read, Contents read, Pull requests write) and recognize the authenticated App slug as well as legacy review threads. PR summaries and preview lifecycle comments intentionally retain `github.token` until the shared preview publisher's ownership handling is migrated together. No App credentials are injected into PR builds. These checks do not configure or delete remote credentials, and do not change live release publication policy.
-
-The same trusted credential check verifies the configured Cloudflare project's public hostname using the new organization token. This is read-only; actual deployment and retirement are exercised by the next same-repo PR lifecycle.
+<div align="center">
+  <sub>thank u for visiting!!</sub>
+</div>

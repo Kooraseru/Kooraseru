@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-ks-theme="dark">
+
+<head lang="en">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Audit Importer Privacy Policy" />
+    <meta name="author" content="Kooraseru" />
+
+    <title>Privacy Policy - Audit Importer - Kooraseru</title>
+    <base href="/">
+
+    <link rel="icon" href="assets/main.png" type="image/x-icon" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" />
+
+    <link rel="stylesheet" href="design/service.css" />
+
+    <script type="module" src="js/theme-manager.js"></script>
+</head>
+
+<body class="service-page" data-service="gcloud" data-page-kind="legal">
+    <nav class="ks-topbar">
+        <div class="ks-topbar__inner">
+            <a class="ks-brand" href="/">
+                <img src="assets/main.png" class="ks-brand__icon" alt="Kooraseru logo" />
+                <span>Kooraseru</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="breadcrumb">
+            <a href="/gcloud/">Audit Importer</a> / Privacy Policy
+        </div>
+
+        <h1>Privacy Policy</h1>
+
+        <p>
+            Audit Importer is a Google Apps Script tool bound to a specific Google Spreadsheet. It helps
+            authorized users import game audit output into structured audit worksheets inside that spreadsheet.
+        </p>
+
+        <h2>Google User Data Accessed</h2>
+        <p>Audit Importer may access or interact with the following Google user data:</p>
+        <ul>
+            <li>The active Google Spreadsheet where the tool is installed.</li>
+            <li>Sheet names, rows, columns, cell values, formatting, and template sheet content in that spreadsheet.</li>
+            <li>Audit data pasted by users into the import dialog, such as user IDs, usernames, kills, deaths, assists, or similar game audit fields.</li>
+            <li>Basic Google Apps Script execution information provided by Google, such as script runtime status and error logs.</li>
+        </ul>
+
+        <h2>How Google User Data Is Used</h2>
+        <p>Audit Importer uses Google user data only to provide its spreadsheet import functionality:</p>
+        <ul>
+            <li>It displays an "Import Audit" menu and dialog inside the active spreadsheet.</li>
+            <li>It reads the configured audit template sheet in the active spreadsheet.</li>
+            <li>It creates a new audit worksheet by copying the template sheet.</li>
+            <li>It writes the pasted audit rows into the new worksheet.</li>
+            <li>It preserves spreadsheet formatting needed to generate the formatted audit report.</li>
+        </ul>
+
+        <h2>OAuth Scopes Used</h2>
+        <p>Audit Importer requests the following Google OAuth scopes:</p>
+        <ul>
+            <li>
+                <strong>https://www.googleapis.com/auth/spreadsheets.currentonly</strong>:
+                used to read, copy, format, and write data only within the spreadsheet where the script is installed.
+            </li>
+            <li>
+                <strong>https://www.googleapis.com/auth/script.container.ui</strong>:
+                used to add the "Audit Tools" menu and display the import dialog inside Google Sheets.
+            </li>
+        </ul>
+
+        <p>
+            Audit Importer does not request access to Gmail, does not request broad Google Drive access, and
+            does not access Google Drive files outside the active spreadsheet.
+        </p>
+
+        <h2>Data Storage</h2>
+        <p>
+            Audit Importer does not store data outside of the Google Spreadsheet where it is used and does not
+            transmit audit data to external servers.
+        </p>
+        <p>
+            Imported audit data remains in the spreadsheet selected by the user. Any retention, deletion,
+            sharing, or access control for the resulting audit worksheets is managed by the spreadsheet owner
+            through Google Sheets sharing settings.
+        </p>
+
+        <h2>Data Sharing</h2>
+        <p>
+            Audit Importer does not sell, share, transfer, or disclose Google user data or pasted audit data to
+            third parties. It does not use Google user data for advertising, analytics, profiling, or AI/ML model
+            training.
+        </p>
+
+        <h2>Google API Services User Data Policy</h2>
+        <p>
+            Audit Importer's use and transfer of information received from Google APIs adheres to the
+            Google API Services User Data Policy, including the Limited Use requirements.
+        </p>
+        <p>
+            For privacy-related inquiries, contact:
+            <a href="mailto:kooraseru.social@gmail.com">kooraseru.social@gmail.com</a>
+        </p>
+
+        <footer class="page-footer">
+            &copy; 2025 Kooraseru. All rights reserved.
+        </footer>
+    </main>
+</body>
+
+</html>
