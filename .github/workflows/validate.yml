@@ -34,6 +34,7 @@ jobs:
       - name: verify profile asset
         run: |
           node source/profile/generate.cjs
+          node source/profile/projects.cjs --check
           git diff --exit-code -- content/images/profile/welcome.svg
       - name: independent tooling tests
         run: |

@@ -1,0 +1,27 @@
+[
+  {
+    "repository": "Kooraseru-Hub/Registry",
+    "name": "Registry",
+    "description": "typed module management for Roblox Luau"
+  },
+  {
+    "repository": "Kooraseru-Hub/Networker",
+    "name": "Networker",
+    "description": "networking and serialization for Roblox"
+  },
+  {
+    "repository": "Kooraseru-Hub/Documentation",
+    "name": "Documentation",
+    "description": "Creator Hub-style documentation renderer"
+  },
+  {
+    "repository": "Kooraseru-Hub/CI-Packages",
+    "name": "CI-Packages",
+    "description": "reusable CI and release tooling"
+  },
+  {
+    "repository": "Kooraseru/vscode-editor-columns",
+    "name": "vscode-editor-columns",
+    "description": "workbench and editor customization"
+  }
+]

@@ -16,7 +16,7 @@ const generate = function(library,avatar){
  <defs>
   <filter id="shadow" x="-10%" y="-25%" width="120%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity=".42"/></filter>
   <clipPath id="card"><rect x="13" y="10" width="774" height="214" rx="18"/></clipPath>
-  <clipPath id="avatar"><circle cx="400" cy="70" r="36"/></clipPath>
+ 
  </defs>
  <style>
   ${styles.join("\n  ")}
@@ -27,13 +27,12 @@ const generate = function(library,avatar){
  </style>
  <rect x="13" y="10" width="774" height="214" rx="18" fill="#1d1d20" stroke="#2b2b30" filter="url(#shadow)"/>
  <g clip-path="url(#card)" aria-hidden="true">${shapes.join("\n")}</g>
- <circle cx="400" cy="70" r="36" fill="#5b4140"/>
- <image x="364" y="34" width="72" height="72" xlink:href="data:image/webp;base64,${avatar}" clip-path="url(#avatar)"/>
+ <image x="354" y="24" width="92" height="92" xlink:href="data:image/webp;base64,${avatar}"/>
  ${greetingMarkup}
- <text x="400" y="174" font-size="15" font-weight="500" fill="#b9b9bf">I'm kooraseru · computer science &amp; computer engineering student</text>
- <text x="400" y="197" font-size="13" fill="#9999a1">I make software. sometimes it even works.</text>
+ <text x="400" y="174" font-size="18" font-weight="500" fill="#b9b9bf">I'm kooraseru · pronouns: any</text>
+ <text x="400" y="197" font-size="17" fill="#b9b9bf">computer science &amp; computer engineering student</text>
 </svg>\n`;
 };
 const library = fs.readFileSync('source/website/shared/js/confetti.js','utf8');
-const avatar = fs.readFileSync('content/images/confetti/kooraseru.webp').toString('base64');
+const avatar = fs.readFileSync('content/images/profile/avatar.webp').toString('base64');
 fs.writeFileSync('content/images/profile/welcome.svg', generate(library, avatar));

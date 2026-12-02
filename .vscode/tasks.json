@@ -33,6 +33,15 @@
         "source/design-tools/package.cjs"
       ],
       "problemMatcher": []
+    },
+    {
+      "label": "Profile: Update featured projects",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "source/profile/projects.cjs"
+      ],
+      "problemMatcher": []
     }
   ]
 }
