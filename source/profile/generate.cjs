@@ -29,7 +29,7 @@ const generate = function(library,avatar){
  <g clip-path="url(#card)" aria-hidden="true">${shapes.join("\n")}</g>
  <image x="354" y="24" width="92" height="92" xlink:href="data:image/webp;base64,${avatar}"/>
  ${greetingMarkup}
- <text x="400" y="174" font-size="18" font-weight="500" fill="#b9b9bf">I'm kooraseru · pronouns: any</text>
+ <text x="400" y="174" font-size="18" font-weight="500" fill="#b9b9bf">hiya. i'm kooraseru.</text>
  <text x="400" y="197" font-size="17" fill="#b9b9bf">computer science &amp; computer engineering student</text>
 </svg>\n`;
 };

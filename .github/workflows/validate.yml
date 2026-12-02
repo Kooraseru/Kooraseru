@@ -29,7 +29,10 @@ jobs:
         run: |
           node source/profile/generate.cjs
           node source/profile/projects.cjs --check
-          git diff --exit-code -- content/images/profile/welcome.svg
+          if ! git diff --exit-code -- content/images/profile/welcome.svg; then
+            echo "::error::Profile SVG is out of sync. Edit source/profile/generate.cjs and run node source/profile/generate.cjs before committing."
+            exit 1
+          fi
       - name: independent tooling tests
         run: |
           node --test .github/components/quality/code-review/source-publish.test.cjs .github/components/quality/code-review/summary.test.cjs .github/components/quality/reporting/execution.test.cjs .github/components/governance/branches/build/readmeInventory.test.cjs
