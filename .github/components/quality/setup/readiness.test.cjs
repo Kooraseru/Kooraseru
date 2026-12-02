@@ -1,6 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs"), path = require("node:path"), os = require("node:os");
 const { parseRepositoryRemote, targetRepository, identity, analyze, present } = require("./readiness.cjs");
 
 test("origin parser supports HTTPS and SSH without using a network connection", () => {
@@ -18,10 +19,23 @@ test("event context handles custom default branch without hardcoded source", () 
   assert.deepEqual(context, { repository: "Other/Repository", defaultBranch: "development" });
 });
 test("new repository readiness requires no hosted credentials", () => {
-  const report = analyze(undefined, { GITHUB_REPOSITORY: "Other/Repository", CI_DEFAULT_BRANCH: "development" });
-  assert.equal(report.ready, true, present(report));
-  assert.equal(report.configuredRepository, "current");
-  assert.equal(report.defaultBranch, "development");
-  assert.equal(report.generatedBranchConfigured, true);
-  assert.equal(report.publicationEnabled, false);
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"readiness-"));
+  try {
+    for(const file of [".github/workflows/ci.yml",".github/workflows/publish.yml","dependencies/dependencies.json","dependencies/dependencies.lock","config/template.json","config/targets.toml"]){
+      fs.mkdirSync(path.dirname(path.join(dir,file)),{recursive:true});
+      fs.copyFileSync(path.resolve(__dirname,"../../../..",file),path.join(dir,file));
+    }
+    const env={GITHUB_REPOSITORY:"Other/Repository",CI_DEFAULT_BRANCH:"development"};
+    const report=analyze(dir,env);
+    assert.equal(report.ready,true,present(report));
+    assert.equal(report.configuredRepository,"current");
+    assert.equal(report.defaultBranch,"development");
+    assert.equal(report.generatedBranchConfigured,false);
+    assert.equal(report.publicationEnabled,false);
+    fs.mkdirSync(path.join(dir,"config/branches"),{recursive:true});
+    fs.writeFileSync(path.join(dir,"config/branches/main.toml"),"[branch]\n");
+    assert.equal(analyze(dir,env).generatedBranchConfigured,true);
+    fs.writeFileSync(path.join(dir,"config/branches/main.toml"),"invalid");
+    assert.equal(analyze(dir,env).ready,false);
+  } finally {fs.rmSync(dir,{recursive:true,force:true});}
 });

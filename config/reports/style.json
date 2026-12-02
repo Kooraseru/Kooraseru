@@ -25,5 +25,6 @@
     "artifacts": "workflow.2",
     "logs": "failure.3"
   },
-  "targets": {}
+  "targets": {},
+  "themeRepository": "Kooraseru-Hub/.github"
 }

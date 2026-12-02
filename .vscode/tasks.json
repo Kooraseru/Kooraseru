@@ -18,10 +18,9 @@
     {
       "label": "Website: Build preview",
       "type": "process",
-      "command": "lune",
+      "command": "node",
       "args": [
-        "run",
-        "source/website/scripts/build_site.luau"
+        "source/website/scripts/build_site.cjs"
       ],
       "problemMatcher": []
     },

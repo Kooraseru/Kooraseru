@@ -65,7 +65,7 @@ function render(config,style,template,{repository,runId,sha,needs,jobs=[],artifa
 }
 async function main(){
  const e=process.env,config=JSON.parse(fs.readFileSync(e.REPORT_CONFIG,"utf8")),needs=JSON.parse(e.REPORT_RESULTS);
- const style=JSON.parse(fs.readFileSync("config/reports/style.json","utf8"));style.organization=await Badge.load(e.GITHUB_REPOSITORY);const template=fs.readFileSync("config/reports/execution.md","utf8");
+ const style=JSON.parse(fs.readFileSync("config/reports/style.json","utf8"));style.organization=await Badge.load(style.themeRepository || e.GITHUB_REPOSITORY);const template=fs.readFileSync("config/reports/execution.md","utf8");
  const {collect,collectArtifacts,readQuality}=require(path.resolve("dependencies/managed/packages/reporting/report.cjs"));
  const context={repository:e.GITHUB_REPOSITORY,runId:e.GITHUB_RUN_ID,attempt:e.GITHUB_RUN_ATTEMPT,sha:e.GITHUB_SHA,api:e.GITHUB_API_URL,token:e.GH_TOKEN};
  let jobs=[],artifacts=[];

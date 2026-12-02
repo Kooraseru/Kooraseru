@@ -81,7 +81,7 @@ function analyze(directory = ROOT, env = process.env) {
   if (!project.defaultBranch) notes.push("Default branch unknown locally; GitHub Actions resolves it from the repository event.");
   const publishing = false;
   notes.push("Default pushes run read-only CI. Use Publish on the default branch for optional publication.");
-  if (project.defaultBranch === "main") notes.push("Generated branch 'main' already matches the default branch. The branch publisher will skip it rather than overwrite it.");
+  if (project.defaultBranch === "main" && fs.existsSync(branchSource)) notes.push("Generated branch 'main' already matches the default branch. The branch publisher will skip it rather than overwrite it.");
   notes.push("A successful readiness check does not prove marketplace trust registration or GitHub environment secret availability.");
   return {
     ready: issues.length === 0,
@@ -104,7 +104,7 @@ function present(report) {
     "Repository target: " + (report.configuredRepository || "(missing)"),
     "Installed Template: " + (report.templateVersion || "(unavailable)"),
     "Default push: " + (report.pushOperation || "(missing)"),
-    "Generated branch support: " + (report.generatedBranchConfigured ? "configured" : "missing"),
+    "Generated branch support: " + (report.generatedBranchConfigured ? "configured" : "not configured (optional)"),
     ...report.issues.map(x => "ERROR: " + x),
     ...report.notes.map(x => "Note: " + x),
   ].join("\n") + "\n";

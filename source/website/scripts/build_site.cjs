@@ -1,0 +1,34 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const Render=require("../../../content/i18n/render.cjs");
+const Projects=require("./build_projects.cjs");
+const pages="build/github/pages";
+const read=file=>fs.readFileSync(file,"utf8");
+const write=(file,data)=>fs.writeFileSync(path.join(pages,file),data);
+const copy=(src,dest)=>fs.cpSync(src,path.join(pages,dest),{recursive:true});
+Render.validate("content");Projects.validate();
+fs.rmSync(pages,{recursive:true,force:true});fs.mkdirSync(pages,{recursive:true});
+copy("content/images","assets");copy("content/projects","projects");copy("source/design","design");
+fs.mkdirSync(path.join(pages,"i18n"));
+for(const name of fs.readdirSync("content/i18n").filter(x=>x.endsWith(".toml")))copy("content/i18n/"+name,"i18n/"+name);
+copy("source/website/shared/js","js");
+const themes=Render.readToml("source/design/themes.toml");
+assert(typeof themes.default==="string"&&Array.isArray(themes.themes)&&themes.themes.length&&Array.isArray(themes.roles)&&themes.roles.length,"invalid theme registry");
+const ids=new Set(), options=[],reference=[];
+for(const id of themes.themes){
+ assert(typeof id==="string"&&/^[\w-]+$/.test(id)&&!ids.has(id),"invalid theme name");ids.add(id);
+ const css=read("source/design/themes/"+id+".css");
+ for(const role of themes.roles)assert(css.includes("--ks-"+role+":"),id+" is missing theme role "+role);
+ options.push('<button class="dropdown-option theme-option" data-theme="'+id+'" data-i18n="themeOptions.'+id+'">{{l10n:site.themeOptions.'+id+'}}</button>');
+ reference.push('<option value="'+id+'">'+id+'</option>');
+}
+assert(ids.has(themes.default),"default theme is not declared");
+write("js/theme-manager.js",read("source/website/shared/js/theme-manager.js").replaceAll("{{theme:default}}",()=>themes.default).replace("const VALID_THEMES = [];","const VALID_THEMES = "+JSON.stringify([...ids])+";"));
+write("design/reference/index.html",read("source/design/reference/index.html").replaceAll("{{theme:reference-options}}",()=>reference.join("\n                    ")));
+const images=fs.readdirSync("content/images/confetti").filter(x=>/^[\w.-]+\.(png|jpe?g|gif|webp|avif|svg)$/i.test(x)).sort();
+write("js/confetti-manager.js",read("source/website/shared/js/confetti-manager.js").replace("images: []","images: "+JSON.stringify(images)));
+copy("source/website/mod-mail","mod-mail");copy("source/website/gcloud","gcloud");copy("source/website/CNAME","CNAME");
+const files=fs.readdirSync("content/projects").filter(x=>/^[\w-]+\.toml$/.test(x)).sort();
+const template=read("source/website/index/index.html").replaceAll("{{project:files}}",()=>files.join(",")).replaceAll("{{theme:options}}",()=>options.join("\n                "));
+write("index.html",Render.text("content",template,Render.locales("content").default));
+console.log("Built "+pages+" from website source");
