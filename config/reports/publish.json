@@ -1,0 +1,46 @@
+{
+  "title": "Action summary",
+  "subtitle": "Publication",
+  "quality": true,
+  "jobs": {
+    "validate": {
+      "label": "Validate",
+      "jobName": "Validate"
+    },
+    "build": {
+      "label": "Build and validation",
+      "jobName": "Build"
+    },
+    "required": {
+      "label": "ci required",
+      "jobName": "CI Required"
+    },
+    "github": {
+      "label": "GitHub publication",
+      "jobName": "GitHub"
+    }
+  },
+  "repairs": {
+    "Build": {
+      "failure": "Inspect the failing build or validation step, correct the source, and rerun CI."
+    },
+    "GitHub releases": {
+      "failure": "Inspect release definitions, tags and generated artifacts, then retry Publish with target design."
+    },
+    "Pages artifact": {
+      "failure": "Inspect the documentation build artifact and correct missing or invalid files."
+    },
+    "GitHub Pages": {
+      "failure": "Inspect the deployment step and repository Pages settings. Correct configuration and dispatch target pages."
+    },
+    "GitHub": {
+      "failure": "Inspect the release, generated branch or Pages job logs. Correct the specific failure before retrying the selected operation."
+    },
+    "Validate": {
+      "failure": "Inspect configuration and review failures."
+    },
+    "publish npm design package": {
+      "failure": "Inspect registry access, package version and archive integrity. Existing versions are never replaced."
+    }
+  }
+}

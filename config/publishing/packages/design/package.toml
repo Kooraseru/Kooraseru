@@ -1,0 +1,4 @@
+# Staged npm tarball; the version comes from the release record, not this file.
+files = ["build/artifacts/design/design.tgz"]
+format = "npm"
+repository = "Kooraseru/Kooraseru"

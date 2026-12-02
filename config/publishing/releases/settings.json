@@ -1,0 +1,10 @@
+{
+  "release": {
+    "on_existing": "skip",
+    "source": "HEAD",
+    "assets": [],
+    "format": "calver",
+    "prerelease_identifier": "pre",
+    "allow_build_metadata": false
+  }
+}

@@ -1,0 +1,105 @@
+name: GitHub
+on:
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  design:
+    name: publish npm design package
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch && inputs.target == 'design'
+    runs-on: ubuntu-latest
+    environment: ci-publication
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          registry-url: https://npm.pkg.github.com
+          scope: '@kooraseru'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: design
+          path: build/artifacts/design
+      - name: Publish if absent
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          manifest=build/artifacts/design/manifest.json
+          version="$(jq -er '.version' "$manifest")"
+          source="$(jq -er '.source' "$manifest")"
+          name="$(jq -er '.name' "$manifest")"
+          [[ "$name" == '@kooraseru/design' && "$version" =~ ^[0-9]{4}\.[0-9]+\.[0-9]+$ ]]
+          if npm view "$name@$version" version --json --registry=https://npm.pkg.github.com > "$RUNNER_TEMP/npm-view.json" 2> "$RUNNER_TEMP/npm-view.err"; then
+            jq -e --arg version "$version" '. == $version' "$RUNNER_TEMP/npm-view.json"
+            echo "Package version already exists; preserving it."
+            exit 0
+          fi
+          if ! jq -e '.error.code == "E404"' "$RUNNER_TEMP/npm-view.json" >/dev/null; then
+            cat "$RUNNER_TEMP/npm-view.err" >&2
+            exit 1
+          fi
+          if [[ "$source" != HEAD && "$source" != "$GITHUB_SHA" ]]; then
+            echo "::error::Historical package cannot be published from a different source commit."
+            exit 1
+          fi
+          actual="sha512-$(openssl dgst -sha512 -binary build/artifacts/design/design.tgz | openssl base64 -A)"
+          [[ "$actual" == "$(jq -er '.integrity' "$manifest")" ]]
+          tag=latest
+          if [[ "$(jq -r '.prerelease' "$manifest")" == true ]]; then tag=next; fi
+          npm publish build/artifacts/design/design.tgz --ignore-scripts --tag "$tag" --registry=https://npm.pkg.github.com
+  releases:
+    name: releases
+    needs: design
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch && inputs.target == 'design'
+    runs-on: ubuntu-latest
+    environment: ci-publication
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: releases
+          path: build/github/releases
+      - uses: Kooraseru-Hub/CI-Packages/packages/releases/publish@1339cccda7451615ea5309a55995611068b9364f
+        with:
+          index: build/github/releases/index.json
+          repository: ${{ github.repository }}
+          confirm: 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+  pages-artifact:
+    name: prepare pages
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch && inputs.target == 'pages'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: documentation
+          path: build/github/pages
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: build/github/pages
+  pages:
+    name: deploy pages
+    needs: pages-artifact
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch && inputs.target == 'pages'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        id: deploy

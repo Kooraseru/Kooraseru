@@ -1,6 +1,6 @@
-﻿{
-  "recommendations": [
-    "JohnnyMorganz.luau-lsp",
-    "tamasfe.even-better-toml"
-  ]
+{
+	"recommendations": [
+		"Kooraseru.workbench-bridge",
+		"JohnnyMorganz.luau-lsp"
+	]
 }

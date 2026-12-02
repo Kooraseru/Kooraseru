@@ -1,34 +1,42 @@
-﻿# IDE
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-.env.local
+# Keep legacy local agent state private.
+/.codex/
 
-# KERO KNOWLEDGE SYSTEM
-/.kero/mnt/
-/.kero/.runtime/
-/.kero/config
+# CI and local build outputs.
+/build/
 
-# OS
-Thumbs.db
-.AppleDouble
-.LSOverride
+# Installed dependencies and persistent machine-local workspace state.
+/dependencies/managed/
+/.workspace/
 
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Installed Node packages used by the dependency loader and editor tooling.
+**/node_modules/
 
-# Local Worker secrets
-src/email-system/cloudflare/.dev.vars*
-src/email-system/cloudflare/.env*
+# Generated TypeScript incremental build state.
+*.tsbuildinfo
 
-# Local site artifact
-.heap/
+# Tool discovery files generated from the canonical configs in .vscode/config/.
+/.luaurc
+/tsconfig.json
 
-# Generated release notes
-/CHANGELOG.md
-/design/CHANGELOG.md
+# Interrupted dependency layout migration copies.
+/dependencies/.managed-migration-*/
+
+# act discovery file generated from .vscode/config/act/actrc.
+/.actrc
+
+# Starlight's local prerender staging tree.
+/ci/components/documentation/pages/build/starlight/dist/
+
+# Documentation content and project CSS staged for the Starlight renderer.
+/ci/components/documentation/pages/build/starlight/src/content/docs/
+/ci/components/documentation/pages/build/starlight/src/styles/project.css
+
+# Favicon staged into Starlight's public assets for Astro.
+/ci/components/documentation/pages/build/starlight/public/images/favicon.png
+
+# Generated organization rulebook; edit the canonical organization repository.
+/rules/
+
+# Contact Worker development credentials
+/source/contact/.dev.vars*
+/source/contact/.env*

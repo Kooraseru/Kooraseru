@@ -1,12 +1,45 @@
-﻿{
+{
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "CI: Run locally",
+      "type": "process",
+      "command": "act",
+      "args": [
+        "-W",
+        ".github/workflows/ci.yml",
+        "push"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Website: Build preview",
       "type": "process",
-      "command": "lune",
-      "args": ["run", "src/website/scripts/build_site.luau"],
-      "group": { "kind": "test", "isDefault": true },
+      "command": "node",
+      "args": [
+        "source/website/scripts/build_site.cjs"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Design: Build package",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "source/design-tools/package.cjs"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Profile: Update featured projects",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "source/profile/projects.cjs"
+      ],
       "problemMatcher": []
     }
   ]

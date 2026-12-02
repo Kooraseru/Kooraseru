@@ -1,0 +1,75 @@
+name: Publish
+run-name: "Publish - ${{ inputs.target }}"
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Publication target (rehearse makes no external changes)
+        type: choice
+        options: [rehearse, design, pages]
+        default: rehearse
+permissions:
+  contents: read
+concurrency:
+  group: personal-publication
+  cancel-in-progress: false
+jobs:
+  validate:
+    name: Validate
+    uses: ./.github/workflows/validate.yml
+    permissions:
+      contents: read
+  build:
+    name: Build
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+  required:
+    name: CI Required
+    if: ${{ always() }}
+    needs: [validate, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: check required results
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"
+  github:
+    name: GitHub
+    needs: required
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch && contains(fromJSON('["design","pages"]'), inputs.target)
+    uses: ./.github/workflows/github.yml
+    permissions:
+      contents: write
+      packages: write
+      pages: write
+      id-token: write
+    with:
+      target: ${{ inputs.target }}
+  report:
+    name: execution report
+    if: ${{ always() }}
+    needs: [validate, build, required, github]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: load shared reporting package
+        run: node dependencies/packages/core/dependencyLoader/index.ts --only tools.reporting
+      - name: render execution report
+        env:
+          REPORT_RESULTS: ${{ toJSON(needs) }}
+          REPORT_CONFIG: config/reports/publish.json
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/components/quality/reporting/execution.cjs

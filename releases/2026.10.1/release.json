@@ -1,0 +1,9 @@
+{
+  "version": "2026.10.1",
+  "tag": "design-2026.10.1-regular",
+  "sequence": 1,
+  "prerelease": false,
+  "previous_tag": "beginning",
+  "source": "bdbc70d48568ae8a4c8dadda7f0a1ce4af0ba1df",
+  "notes": "notes.md"
+}
