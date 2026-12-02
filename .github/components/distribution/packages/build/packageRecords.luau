@@ -1,16 +1,16 @@
 -- .github/components/distribution/packages/build/packageRecords.luau
 --!strict
 
-local Fs = require("@std/fs")
-local Toml = require("@formats/toml")
-local Process = require("@lute/process")
-local Glob = require("@formats/glob")
-local ConflictPolicy = require("../../releases/build/conflictPolicy")
+const Fs = require("@std/fs")
+const Toml = require("@formats/toml")
+const Process = require("@lute/process")
+const Glob = require("@formats/glob")
+const ConflictPolicy = require("../../releases/build/conflictPolicy")
 
-local ROOT = "config/publishing/packages"
-local RECORD_ROOT = "config/publishing/packages"
+const ROOT = "config/publishing/packages"
+const RECORD_ROOT = "config/publishing/packages"
 
-local PackageRecords = {}
+const PackageRecords = {}
 
 export type Entry = {
 	name: string,

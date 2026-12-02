@@ -1,13 +1,13 @@
 -- .github/components/distribution/packages/build/packageBuilder.luau
 --!strict
 
-local Fs = require("@std/fs")
-local Json = require("@formats/json")
-local PackageRecords = require("./packageRecords")
+const Fs = require("@std/fs")
+const Json = require("@formats/json")
+const PackageRecords = require("./packageRecords")
 
-local OUTPUT_ROOT = "build/github/packages"
+const OUTPUT_ROOT = "build/github/packages"
 
-local PackageBuilder = {}
+const PackageBuilder = {}
 PackageBuilder.__index = PackageBuilder
 export type PackageBuilder = setmetatable<{}, typeof(PackageBuilder)>
 
