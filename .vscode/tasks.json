@@ -5,7 +5,7 @@
       "label": "Website: Build preview",
       "type": "process",
       "command": "lune",
-      "args": ["run", "src/website/scripts/build_site.luau"],
+      "args": ["run", "source/website/scripts/build_site.luau"],
       "group": { "kind": "test", "isDefault": true },
       "problemMatcher": []
     }

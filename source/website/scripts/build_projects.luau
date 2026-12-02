@@ -1,7 +1,7 @@
 -- Validate top-level project TOML files published directly with the site.
 local fs = require("@lune/fs")
 local serde = require("@lune/serde")
-local Render = require("../../../i18n/render")
+local Render = require("../../../content/i18n/render")
 
 local projects = {}
 local ids = {}
@@ -9,13 +9,13 @@ local required = { "id", "title", "description", "details", "status", "tags" }
 local allowed = { id = true, title = true, description = true, details = true, status = true,
     tags = true, link = true, image = true, images = true, startDate = true, endDate = true, translations = true }
 local localeKeys = {}
-for _, locale in Render.locales(".").locales do
+for _, locale in Render.locales("content").locales do
     localeKeys[locale.key] = true
 end
 
-for _, name in fs.readDir("projects") do
+for _, name in fs.readDir("content/projects") do
     if name:match("%.toml$") then
-        local project = serde.decode("toml", fs.readFile("projects/" .. name))
+        local project = serde.decode("toml", fs.readFile("content/projects/" .. name))
         for _, key in required do
             assert(project[key] ~= nil, name .. ": missing " .. key)
         end

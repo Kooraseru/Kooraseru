@@ -1,12 +1,6 @@
-name: Design package
+name: Publish design package
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - design/**
-      - releases/**
-      - .github/workflows/design-package.yml
   push:
     branches: [main]
     paths:
@@ -30,8 +24,10 @@ jobs:
       id: ${{ steps.plan.outputs.id }}
       version: ${{ steps.plan.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 22
       - name: Install Lune
@@ -55,7 +51,7 @@ jobs:
           npm pkg set version="$PACKAGE_VERSION"
           npm pack --dry-run --json > "$RUNNER_TEMP/design-pack.json"
           node -e 'const pack=require(process.env.RUNNER_TEMP+"/design-pack.json")[0]; const files=new Set(pack.files.map(file=>file.path)); for(const path of ["CHANGELOG.md","core.css","home.css","service.css","components.css","themes/dark.css","themes/light.css","themes.toml"]) if(!files.has(path)) throw Error(`Missing from package: ${path}`)'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: design-changelog
           path: design/CHANGELOG.md
@@ -63,19 +59,21 @@ jobs:
   publish:
     name: Publish newest listed release
     needs: validate
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
       packages: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
           scope: '@kooraseru'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: design-changelog
           path: design

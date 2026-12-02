@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "upstream": "Kooraseru-Hub/Template",
+  "revision": "a0d6ef4afc0f0451f13723f15c7d027bae3f3178",
+  "adoption": "selective",
+  "managed": [],
+  "notes": "Personal profile repository; no generated branches or organization credentials."
+}

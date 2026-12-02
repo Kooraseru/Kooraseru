@@ -32,3 +32,9 @@ src/email-system/cloudflare/.env*
 # Generated release notes
 /CHANGELOG.md
 /design/CHANGELOG.md
+
+# Template-style local dependency and build state
+/dependencies/managed/
+/build/
+/.workspace/
+**/node_modules/

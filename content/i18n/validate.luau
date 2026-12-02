@@ -1,0 +1,5 @@
+local Render = require("./render")
+Render.locales("content")
+Render.catalog("content", "site")
+Render.validate("content")
+print("Localization catalogs are valid")
