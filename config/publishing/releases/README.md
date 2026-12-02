@@ -64,9 +64,7 @@ Declare deliverable globs in the release configuration:
 }
 ```
 
-The current template builds Windows fixture executables; these are attached as
-standalone downloads to demonstrate the pipeline. Consuming projects select their
-own apps/archives with these globs. An entry may override `assets`, including `[]`
+This repository uses notes-only GitHub releases; its design archive is published independently to GitHub Packages. An entry may override `assets`, including `[]`
 for a notes-only release. An omitted setting also produces a notes-only release.
 No GitHub Packages record or registry format is involved.
 
@@ -81,3 +79,7 @@ Replacement uploads and verifies a temporary file before deleting the previous
 asset, then assigns its final name. If a later request fails, the verified upload
 may retain its temporary name for recovery/retry. Protected/immutable releases
 are never unlocked or deleted and recreated.
+
+## Personal release history
+
+The existing `2026.10.1` record preserves tag `design-2026.10.1-regular` and its original tagged commit. New design records use calendar versions, unique sequences, and the default HEAD source. Publish with target `design`; package publication succeeds or skips an existing version before the shared release publisher runs. Do not rewrite historical tags.

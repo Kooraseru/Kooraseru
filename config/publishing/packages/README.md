@@ -32,32 +32,11 @@ repository = "your-account/your-repository"
 
 The files must already exist; staging never transforms a binary into a registry
 package. Different folders can describe different formats and repositories.
-Missing format/version/repository skips registry publication. A configured format
-requires a validated registry adapter; none is installed yet. There are no fake
+Missing format/version/repository skips registry publication. A configured format requires a validated registry adapter. There are no fake
 npm, NuGet, Maven, RubyGems, or OCI implementations.
 
-The existing Windows folders are compilation/staging fixtures, with publication
-metadata deliberately omitted. They do not define the template's package formats.
-CI accepts the registry publication skip for these fixtures. To publish a package,
-add a registry adapter and configure the package metadata.
+## Personal design package
 
-Shared policy:
+The `design` record stages `build/artifacts/design/design.tgz`, produced by `node source/design-tools/package.cjs`. The version and changelog come exclusively from `releases/`. Publication uses the explicit `design` target of Publish and the built-in GitHub token with package write permission. The adapter skips existing versions, fails on unexpected registry errors, and checks archive integrity before uploading. No version is duplicated in the package record.
 
-```toml
-[packages]
-on_existing = "skip"
-```
-
-- `skip`: preserve an existing remote package version.
-- `fail`: stop when that version already exists.
-- `replace` (opt-in): replace where the registry and its permissions allow it;
-  otherwise fail explicitly. It does not authorize automatic delete/recreate.
-
-GitHub Packages and GitHub Releases are separate. Releases use
-`../releases/settings.json` and have their own top-level `release.on_existing`.
-Descriptions are staged for a registry adapter to consume; this template does not
-claim to update a remote package description without an installed adapter.
-
-Actual credentials belong in GitHub Secrets, never in these files.
-
-A project with no package record directories stages an empty `index.json`. This records an explicit no-package outcome and allows persistent archives to retain the same inventory structure; no registry publication has occurred.
+The historical package must not be republished from a different commit. New records use the current source and receive a new version.

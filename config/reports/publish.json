@@ -18,22 +18,6 @@
     "github": {
       "label": "GitHub publication",
       "jobName": "GitHub"
-    },
-    "storage": {
-      "label": "Persistent storage",
-      "jobName": "archive persistent artifacts"
-    },
-    "external-rehearsal": {
-      "label": "External publication rehearsal",
-      "jobName": "rehearse external publication"
-    },
-    "roblox": {
-      "label": "Roblox model",
-      "jobName": "publish adopted Roblox model"
-    },
-    "devforum": {
-      "label": "DevForum first post",
-      "jobName": "publish existing DevForum first post"
     }
   },
   "repairs": {
@@ -41,10 +25,7 @@
       "failure": "Inspect the failing build or validation step, correct the source, and rerun CI."
     },
     "GitHub releases": {
-      "failure": "Inspect release definitions, tags and generated assets. Correct the release source and dispatch Publish with target releases."
-    },
-    "Generated branches": {
-      "failure": "Inspect the generated branch artifact, current destination branch and expected heads. Reconcile conflicting updates before dispatching target branches."
+      "failure": "Inspect release definitions, tags and generated artifacts, then retry Publish with target design."
     },
     "Pages artifact": {
       "failure": "Inspect the documentation build artifact and correct missing or invalid files."
@@ -58,14 +39,8 @@
     "Validate": {
       "failure": "Inspect configuration and review failures."
     },
-    "archive persistent artifacts": {
-      "failure": "Verify repository access to the organization storage secrets, storage policy and immutable receipt. No automatic deletion is performed."
-    },
-    "publish adopted Roblox model": {
-      "failure": "Inspect the durable model reservation and Roblox operation; reconcile uncertain writes before retrying."
-    },
-    "publish existing DevForum first post": {
-      "failure": "Check the approved post snapshot, native image references and protected credentials; rehearse again after edits."
+    "publish npm design package": {
+      "failure": "Inspect registry access, package version and archive integrity. Existing versions are never replaced."
     }
   }
 }

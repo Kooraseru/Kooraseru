@@ -18,3 +18,5 @@ The design package uses Template release records as its sole version source. Run
 ## Profile writing
 
 Use lowercase conversational prose with capitalized standalone I and proper technical names. Keep centered HTML tables and badge groups, numbered lists, checklists, and GitHub alerts where useful. Use restrained humor and footnotes; no Tem dialect. Preserve permanent public sponsor recognition.
+
+Profile greetings are authored in the deterministic SVG generator. Rotate the supplied Caine greetings, including the Polish dub addition, without relying on JavaScript in GitHub image rendering.

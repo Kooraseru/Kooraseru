@@ -15,7 +15,7 @@ repository = "current"
 [github.previews]
 # Use the organization's shared Direct Upload project; no per-repository host.
 enabled = false
-shared = true
-pull_requests = true
-branches = true
+shared = false
+pull_requests = false
+branches = false
 retention_days = 14
