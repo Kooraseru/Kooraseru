@@ -91,5 +91,6 @@ Computer Science and Computer Engineering student. I build client software, open
 </p>
 
 <p align="center">
-  <img alt="GitHub commit history" src="https://shieldcn.dev/chart/github/commits/kooraseru.svg?logo=false" />
+  <img alt="GitHub commit history" src="https://shieldcn.dev/chart/github/commits/kooraseru.svg?theme=purple&bg=transparent&border=false&logo=false" />
+  <img alt="Sponsors" src="https://shieldcn.dev/sponsors/kooraseru.svg?title=false&preset=transparent&mode=dark&border=false" />
 </p>
