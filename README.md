@@ -1,6 +1,6 @@
 <!-- Profile header -->
 <div align="center">
-  <img src="content/images/profile/welcome.svg" width="100%" alt="hello there, I'm kooraseru – computer science and computer engineering student">
+  <img src="content/images/profile/welcome.svg" width="100%" alt="kooraseru – computer science and computer engineering student, with rotating greetings and confetti">
 </div>
 
 <div align="center">
