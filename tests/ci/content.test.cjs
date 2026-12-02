@@ -12,3 +12,14 @@ test("personal repository preserves authored content and historical release",()=
 test("ordinary CI cannot publish",()=>{
  for(const file of ["ci","validate","build"])assert.doesNotMatch(fs.readFileSync(".github/workflows/"+file+".yml","utf8"),/packages: write|contents: write|confirm: 'true'|APP_PRIVATE_KEY/);
 });
+
+test("featured projects use linked artwork only and omit missing images",()=>{
+ const {render,update}=require("../../source/profile/projects.cjs");
+ const projects=JSON.parse(fs.readFileSync("config/profile/projects.json","utf8"));
+ const readme=fs.readFileSync("README.md","utf8");
+ assert.equal(update(readme,projects),readme);
+ const grid=render(projects);
+ assert.equal((grid.match(/<img /g)||[]).length,projects.filter(p=>p.visible!==false&&p.image!=null).length);
+ assert.doesNotMatch(grid,/<thead>|<th>|what it does/);
+ for(const p of projects.filter(p=>p.image==null||p.visible===false))assert.ok(!grid.includes('href="https://github.com/'+p.repository+'"'));
+});

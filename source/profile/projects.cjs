@@ -7,13 +7,19 @@ const end = "<!-- END FEATURED PROJECTS -->";
 const escape = s => s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 function render(projects) {
   if(!Array.isArray(projects))throw Error("Expected an ordered project array");
-  const seen=new Set();
-  const rows=projects.filter(p=>p.visible!==false).map(p=>{
-    if(!/^[\w.-]+\/[\w.-]+$/.test(p.repository)||seen.has(p.repository.toLowerCase())||typeof p.name!=="string"||!p.name.trim()||typeof p.description!=="string"||!p.description.trim())throw Error("Invalid or duplicate featured project");
+  const seen=new Set(), tiles=[];
+  for(const p of projects){
+    if(!p||typeof p.repository!=="string"||!/^[-\w.]+\/[-\w.]+$/.test(p.repository)||seen.has(p.repository.toLowerCase())||typeof p.name!=="string"||!p.name.trim())throw Error("Invalid or duplicate featured project");
     seen.add(p.repository.toLowerCase());
-    return '  <tr><td align="left"><a href="https://github.com/'+p.repository+'">'+escape(p.name)+'</a></td><td align="left">'+escape(p.description)+'</td></tr>';
-  });
-  return [start,'<div align="center">','<table align="center">','<thead>','  <tr><th align="center">project</th><th align="center">what it does</th></tr>','</thead>','<tbody>',...rows,'</tbody>','</table>','</div>',end].join("\n");
+    if(p.visible===false||p.image==null)continue;
+    const {ref,path,width=320}=p.image;
+    if(typeof ref!=="string"||!/^[-\w.]+(?:\/[-\w.]+)*$/.test(ref)||typeof path!=="string"||!/^[-\w.]+(?:\/[-\w.]+)*\.(?:png|webp|jpe?g|gif|svg)$/i.test(path)||[...ref.split("/"),...path.split("/")].some(s=>s==="."||s==="..")||!Number.isInteger(width)||width<1||width>320)throw Error("Invalid featured project image: "+p.repository);
+    const src="https://raw.githubusercontent.com/"+p.repository+"/"+ref+"/"+path;
+    tiles.push('<td align="center" valign="middle" width="320"><a href="https://github.com/'+p.repository+'"><img src="'+escape(src)+'" alt="'+escape(p.name)+'" title="'+escape(p.name)+'" width="'+width+'"></a></td>');
+  }
+  const rows=[];
+  for(let i=0;i<tiles.length;i+=2)rows.push("  <tr>"+tiles.slice(i,i+2).join("")+(i+1===tiles.length?'<td width="320"></td>':"")+"</tr>");
+  return [start,'<div align="center">','<table align="center">','<tbody>',...rows,'</tbody>','</table>','</div>',end].join("\n");
 }
 function update(readme,projects) {
   if(readme.split(start).length!==2||readme.split(end).length!==2||readme.indexOf(start)>readme.indexOf(end))throw Error("README needs exactly one featured project region");

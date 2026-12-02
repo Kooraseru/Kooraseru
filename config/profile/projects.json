@@ -2,26 +2,39 @@
   {
     "repository": "Kooraseru-Hub/Registry",
     "name": "Registry",
-    "description": "typed module management for Roblox Luau"
+    "description": "typed module management for Roblox Luau",
+    "image": {
+      "ref": "source",
+      "path": "content/images/banner.png",
+      "width": 320
+    }
   },
   {
     "repository": "Kooraseru-Hub/Networker",
     "name": "Networker",
-    "description": "networking and serialization for Roblox"
+    "description": "networking and serialization for Roblox",
+    "image": null
   },
   {
     "repository": "Kooraseru-Hub/Documentation",
     "name": "Documentation",
-    "description": "Creator Hub-style documentation renderer"
+    "description": "Creator Hub-style documentation renderer",
+    "image": null
   },
   {
     "repository": "Kooraseru-Hub/CI-Packages",
     "name": "CI-Packages",
-    "description": "reusable CI and release tooling"
+    "description": "reusable CI and release tooling",
+    "image": null
   },
   {
     "repository": "Kooraseru/vscode-editor-columns",
     "name": "vscode-editor-columns",
-    "description": "workbench and editor customization"
+    "description": "workbench and editor customization",
+    "image": {
+      "ref": "main",
+      "path": "assets/goofyaah.png",
+      "width": 160
+    }
   }
 ]

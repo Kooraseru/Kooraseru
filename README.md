@@ -36,15 +36,8 @@ most of my projects fall into a few categories:
 <!-- BEGIN FEATURED PROJECTS -->
 <div align="center">
 <table align="center">
-<thead>
-  <tr><th align="center">project</th><th align="center">what it does</th></tr>
-</thead>
 <tbody>
-  <tr><td align="left"><a href="https://github.com/Kooraseru-Hub/Registry">Registry</a></td><td align="left">typed module management for Roblox Luau</td></tr>
-  <tr><td align="left"><a href="https://github.com/Kooraseru-Hub/Networker">Networker</a></td><td align="left">networking and serialization for Roblox</td></tr>
-  <tr><td align="left"><a href="https://github.com/Kooraseru-Hub/Documentation">Documentation</a></td><td align="left">Creator Hub-style documentation renderer</td></tr>
-  <tr><td align="left"><a href="https://github.com/Kooraseru-Hub/CI-Packages">CI-Packages</a></td><td align="left">reusable CI and release tooling</td></tr>
-  <tr><td align="left"><a href="https://github.com/Kooraseru/vscode-editor-columns">vscode-editor-columns</a></td><td align="left">workbench and editor customization</td></tr>
+  <tr><td align="center" valign="middle" width="320"><a href="https://github.com/Kooraseru-Hub/Registry"><img src="https://raw.githubusercontent.com/Kooraseru-Hub/Registry/source/content/images/banner.png" alt="Registry" title="Registry" width="320"></a></td><td align="center" valign="middle" width="320"><a href="https://github.com/Kooraseru/vscode-editor-columns"><img src="https://raw.githubusercontent.com/Kooraseru/vscode-editor-columns/main/assets/goofyaah.png" alt="vscode-editor-columns" title="vscode-editor-columns" width="160"></a></td></tr>
 </tbody>
 </table>
 </div>

@@ -21,4 +21,4 @@ Use lowercase conversational prose with capitalized standalone I and proper tech
 
 Profile greetings are authored in the deterministic SVG generator. Rotate the supplied Caine greetings, including the Polish dub addition, without relying on JavaScript in GitHub image rendering.
 
-Featured projects are authored in `config/profile/projects.json`; run `node source/profile/projects.cjs` to regenerate the centered README table. Keep every profile section in an open-by-default details element. Use normal-sized text and preserve pronouns: any.
+Featured projects are authored in `config/profile/projects.json`; run `node source/profile/projects.cjs` to regenerate the centered README image grid. Keep every profile section in an open-by-default details element. Use normal-sized text and preserve pronouns: any.
