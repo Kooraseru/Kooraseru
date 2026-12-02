@@ -1,6 +1,6 @@
 <!-- Profile header -->
 <div align="center">
-  <img src="content/images/profile/welcome.svg" width="100%" alt="kooraseru – computer science and computer engineering student, pronouns: any, with rotating greetings and confetti">
+  <img src="content/images/profile/welcome.svg" width="100%">
 </div>
 
 <div align="center">
