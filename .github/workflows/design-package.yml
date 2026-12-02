@@ -6,7 +6,6 @@ on:
     paths:
       - design/**
       - releases/**
-      - .github/workflows/design-package.yml
   workflow_dispatch:
 
 permissions:

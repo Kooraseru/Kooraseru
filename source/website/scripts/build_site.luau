@@ -65,7 +65,7 @@ local confettiScript = fs.readFile("source/website/shared/js/confetti-manager.js
 confettiScript = confettiScript:gsub("images: %[%]", "images: [" .. table.concat(confettiImages, ", ") .. "]", 1)
 fs.writeFile(pages .. "/js/confetti-manager.js", confettiScript)
 fs.copy("source/website/mod-mail", pages .. "/mod-mail")
-fs.copy("src/email-system/gcloud", pages .. "/gcloud")
+fs.copy("source/website/gcloud", pages .. "/gcloud")
 fs.copy("source/website/CNAME", pages .. "/CNAME")
 
 local template = fs.readFile("source/website/index/index.html")

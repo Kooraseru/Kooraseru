@@ -2,8 +2,8 @@
 
 ## Current shape
 
-`src/website/index/index.html` is the home template. The Lune build copies
-`src/website/shared/css/` and JavaScript into `.heap/pages/`. Mod Mail and
+`source/website/index/index.html` is the home template. The Lune build copies
+`source/website/shared/css/` and JavaScript into `.heap/pages/`. Mod Mail and
 GCloud pages each contain large inline style blocks that duplicate foundations
 and controls. `themes.css` owns only the current light and dark color values;
 `stylesheet.css` also owns tokens, reset, layout, and components. The home page

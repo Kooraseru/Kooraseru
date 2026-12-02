@@ -15,7 +15,7 @@ This repository contains the website, contact Worker, and GitHub profile README.
 - `content/i18n/locales.toml` declares the default and supported locales, including presentation metadata. `content/i18n/site.toml` contains `[key.values]` localization entries. `content/i18n/render.luau` and `content/i18n/validate.luau` follow the `vscode-editor-columns` catalog workflow. `content/i18n/skills.toml` holds locale-neutral skill lists.
 - `source/website/index/index.html` is the one home page template. The build fills its `{{l10n:site.key}}` placeholders with the configured default locale for static fallback and inserts the available project filenames. Browser JavaScript reads the `site_language` cookie and the published TOML catalogs, then replaces text in place. Do not generate locale-specific HTML routes or hardcode supported locale lists in HTML or JavaScript.
 - `source/website/shared/` contains shared CSS and JavaScript; `source/website/mod-mail/` contains existing public pages; `source/website/CNAME` owns the custom domain.
-- `src/email-system/gcloud/` contains existing public GCloud pages. `src/email-system/cloudflare/` contains the contact Worker and Wrangler configuration.
+- `source/website/gcloud/` contains existing public GCloud pages. `src/email-system/cloudflare/` contains the contact Worker and Wrangler configuration.
 - `content/images/confetti/` contains confetti images. There is no manifest or confetti type JSON; the effect list lives in client code.
 
 ## Project and localization changes
