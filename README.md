@@ -49,8 +49,8 @@ most of my projects fall into a few categories:
 <div align="center">
   <p>thank you to everyone who's supported my work.</p>
   <!-- Historical public sponsors; do not remove when a sponsorship expires. -->
-  <a href="https://github.com/rowboat85e-collab"><img alt="rowboat85e-collab" title="rowboat85e-collab" src="https://wsrv.nl/?url=github.com%2Frowboat85e-collab.png%3Fsize%3D128&amp;w=96&amp;h=96&amp;fit=cover&amp;mask=circle&amp;output=png" width="48" height="48"></a>
-  <a href="https://github.com/kaefcodes"><img alt="kaefcodes" title="kaefcodes" src="https://wsrv.nl/?url=github.com%2Fkaefcodes.png%3Fsize%3D128&amp;w=96&amp;h=96&amp;fit=cover&amp;mask=circle&amp;output=png" width="48" height="48"></a>
+  <a href="https://github.com/rowboat85e-collab"><img alt="rowboat85e-collab" title="rowboat85e-collab" src="content/images/profile/sponsors/rowboat85e-collab.svg" width="156"></a>
+  <a href="https://github.com/kaefcodes"><img alt="kaefcodes" title="kaefcodes" src="content/images/profile/sponsors/kaefcodes.svg" width="156"></a>
   <p>all-time public sponsors</p>
 </div>
 
