@@ -1,108 +1,152 @@
-﻿# Hi, I'm Kooraseru
+<!-- Profile header -->
+<div align="center">
+  <img src="assets/profile/welcome.svg" width="100%" alt="welcome confetti and profile picture">
+  <h1>hoi!! i'm kooraseru</h1>
+  <p><strong>computer science &amp; computer engineering student</strong></p>
+  <p>i make software. sometimes it even works.</p>
+</div>
 
-Computer Science and Computer Engineering student. I build client software, open-source developer tools, backend systems, and cross-platform applications from design through delivery.
+<div align="center">
+  <!-- Sponsor -->
+  <a href="https://github.com/sponsors/Kooraseru"><img alt="sponsor" src="https://shieldcn.dev/badge/sponsor-pay%204%20colleg-d92f45.svg?variant=secondary&amp;color=d92f45&amp;logo=githubsponsors"></a>
+  <!-- Website -->
+  <a href="https://kooraseru.com"><img alt="website" src="https://shieldcn.dev/badge/website-look%20at%20my%20stuff-79a9d7.svg?variant=secondary&amp;color=79a9d7&amp;logo=lu%3AGlobe"></a>
+  <!-- GitHub organization -->
+  <a href="https://github.com/Kooraseru-Hub"><img alt="organization" src="https://shieldcn.dev/badge/github-more%20stuff-9572c9.svg?variant=secondary&amp;color=9572c9&amp;logo=github"></a>
+</div>
 
-<p align="center">
-  <a href="https://github.com/sponsors/Kooraseru"><img alt="GitHub Sponsors" src="https://shieldcn.dev/badge/GitHub-Sponsor-181717.svg?logo=githubsponsors" /></a>
-  <a href="https://kooraseru.com"><img alt="Website" src="https://shieldcn.dev/badge/Website-kooraseru.com-2563eb.svg?logo=false" /></a>
-</p>
+---
 
-## Languages
+## about me
 
-### Systems programming
+i'm currently pursuing two degrees in computer science and computer engineering. i build client software, open-source developer tools, backend systems, and cross-platform applications from design through delivery.
 
-<p align="center">
-  <img alt="Rust" src="https://shieldcn.dev/badge/Rust-Language-ce422b.svg?logo=rust" />
-  <img alt="C" src="https://shieldcn.dev/badge/C-Language-a8b9cc.svg?logo=c" />
-  <img alt="C++" src="https://shieldcn.dev/badge/C%2B%2B-Language-00599c.svg?logo=cplusplus" />
-  <img alt="Zig" src="https://shieldcn.dev/badge/Zig-Language-f7a41d.svg?logo=zig" />
-</p>
+most of what i make is <mark>free and open source</mark>. my business model is apparently to spend money making things and then give them away.
 
-### Application and scripting
+<sub>this is why the computer science student is not also a business student.</sub>
 
-<p align="center">
-  <img alt="C#" src="https://shieldcn.dev/badge/C%23-Language-512bd4.svg?logo=csharp" />
-  <img alt="Java" src="https://shieldcn.dev/badge/Java-Language-ed8b00.svg?logo=openjdk" />
-  <img alt="Python" src="https://shieldcn.dev/badge/Python-Language-3776ab.svg?logo=python" />
-  <img alt="Luau" src="https://shieldcn.dev/badge/Luau-Language-00a2ff.svg?logo=luau" />
-  <img alt="Lua" src="https://shieldcn.dev/badge/Lua-Language-2c2d72.svg?logo=lua" />
-</p>
+## things i've made
 
-### Web and data
+| project | what it does |
+| :--- | :--- |
+| [registry](https://github.com/Kooraseru-Hub/Registry) | typed module lookup for roblox luau |
+| [networker](https://github.com/Kooraseru-Hub/Networker) | networking and serialization for roblox |
+| [documentation](https://github.com/Kooraseru-Hub/Documentation) | a creator hub-style documentation renderer |
+| [ci-packages](https://github.com/Kooraseru-Hub/CI-Packages) | reusable ci and release tooling |
+| [vscode-editor-columns](https://github.com/Kooraseru/vscode-editor-columns) | workbench and editor customization |
+| [clinical trials lookup](https://github.com/Kooraseru/Clinical-Trials-Lookup) | clinical-trials data tooling |
 
-<p align="center">
-  <img alt="TypeScript" src="https://shieldcn.dev/badge/TypeScript-Language-3178c6.svg?logo=typescript" />
-  <img alt="JavaScript" src="https://shieldcn.dev/badge/JavaScript-Language-f7df1e.svg?logo=javascript" />
-  <img alt="SQL" src="https://shieldcn.dev/badge/SQL-Language-336791.svg?logo=postgresql" />
-  <img alt="HTML" src="https://shieldcn.dev/badge/HTML-Language-e34f26.svg?logo=html5" />
-  <img alt="CSS" src="https://shieldcn.dev/badge/CSS-Language-1572b6.svg?logo=css" />
-  <img alt="Super" src="https://shieldcn.dev/badge/Super-Language-7c3aed.svg?logo=false" />
-  <img alt="MCSS" src="https://shieldcn.dev/badge/MCSS-Language-2563eb.svg?logo=false" />
-</p>
+<sub>there's more on [my website](https://kooraseru.com). i have a problem.</sub>
 
-### Data and documentation formats
+## things i use
 
-<p align="center">
-  <img alt="TOML" src="https://shieldcn.dev/badge/TOML-Format-9c4221.svg?logo=toml" />
-  <img alt="JSON" src="https://shieldcn.dev/badge/JSON-Format-444444.svg?logo=json" />
-  <img alt="Markdown" src="https://shieldcn.dev/badge/Markdown-Format-111111.svg?logo=markdown" />
-</p>
+<details open>
+<summary><strong>languages &amp; formats</strong></summary>
 
-## Skills
+<div align="center">
+  <p><strong>systems programming</strong></p>
+  <img alt="Rust" src="https://shieldcn.dev/badge/rust-language-ce422b.svg?variant=secondary&amp;logo=rust&amp;color=ce422b">
+  <img alt="C" src="https://shieldcn.dev/badge/c-language-a8b9cc.svg?variant=secondary&amp;logo=c&amp;color=a8b9cc">
+  <img alt="C++" src="https://shieldcn.dev/badge/c%2b%2b-language-00599c.svg?variant=secondary&amp;logo=cplusplus&amp;color=00599c">
+  <img alt="Zig" src="https://shieldcn.dev/badge/zig-language-f7a41d.svg?variant=secondary&amp;logo=zig&amp;color=f7a41d">
+</div>
 
-### Systems and runtimes
+<div align="center">
+  <p><strong>application and scripting</strong></p>
+  <img alt="C#" src="https://shieldcn.dev/badge/c%23-language-512bd4.svg?variant=secondary&amp;logo=csharp&amp;color=512bd4">
+  <img alt="Java" src="https://shieldcn.dev/badge/java-language-ed8b00.svg?variant=secondary&amp;logo=openjdk&amp;color=ed8b00">
+  <img alt="Python" src="https://shieldcn.dev/badge/python-language-3776ab.svg?variant=secondary&amp;logo=python&amp;color=3776ab">
+  <img alt="Luau" src="https://shieldcn.dev/badge/luau-language-00a2ff.svg?variant=secondary&amp;logo=luau&amp;color=00a2ff">
+  <img alt="Lua" src="https://shieldcn.dev/badge/lua-language-2c2d72.svg?variant=secondary&amp;logo=lua&amp;color=2c2d72">
+</div>
 
-<p align="center">
-  <img alt="Linux" src="https://shieldcn.dev/badge/Linux-System-fcc624.svg?logo=linux" />
-  <img alt="Windows" src="https://shieldcn.dev/badge/Windows-System-0078d4.svg?logo=windows" />
-  <img alt="WebAssembly" src="https://shieldcn.dev/badge/WebAssembly-Runtime-654ff0.svg?logo=webassembly" />
-  <img alt="Bun" src="https://shieldcn.dev/badge/Bun-Runtime-fbf0df.svg?logo=bun" />
-  <img alt="Roblox" src="https://shieldcn.dev/badge/Roblox-Platform-111111.svg?logo=roblox" />
-</p>
+<div align="center">
+  <p><strong>web and data</strong></p>
+  <img alt="TypeScript" src="https://shieldcn.dev/badge/typescript-language-3178c6.svg?variant=secondary&amp;logo=typescript&amp;color=3178c6">
+  <img alt="JavaScript" src="https://shieldcn.dev/badge/javascript-language-f7df1e.svg?variant=secondary&amp;logo=javascript&amp;color=f7df1e">
+  <img alt="SQL" src="https://shieldcn.dev/badge/sql-language-336791.svg?variant=secondary&amp;logo=postgresql&amp;color=336791">
+  <img alt="HTML" src="https://shieldcn.dev/badge/html-language-e34f26.svg?variant=secondary&amp;logo=html5&amp;color=e34f26">
+  <img alt="CSS" src="https://shieldcn.dev/badge/css-language-1572b6.svg?variant=secondary&amp;logo=css&amp;color=1572b6">
+  <img alt="Super" src="https://shieldcn.dev/badge/super-language-7c3aed.svg?variant=secondary&amp;logo=false&amp;color=7c3aed">
+  <img alt="MCSS" src="https://shieldcn.dev/badge/mcss-language-2563eb.svg?variant=secondary&amp;logo=false&amp;color=2563eb">
+</div>
 
-### Development tools
+<div align="center">
+  <p><strong>data and documentation formats</strong></p>
+  <img alt="TOML" src="https://shieldcn.dev/badge/toml-format-9c4221.svg?variant=secondary&amp;logo=toml&amp;color=9c4221">
+  <img alt="JSON" src="https://shieldcn.dev/badge/json-format-444444.svg?variant=secondary&amp;logo=json&amp;color=444444">
+  <img alt="Markdown" src="https://shieldcn.dev/badge/markdown-format-111111.svg?variant=secondary&amp;logo=markdown&amp;color=111111">
+</div>
 
-<p align="center">
-  <img alt="Git" src="https://shieldcn.dev/badge/Git-Tool-f05032.svg?logo=git" />
-  <img alt="GitHub" src="https://shieldcn.dev/badge/GitHub-Tool-181717.svg?logo=github" />
-  <img alt="GitHub Actions" src="https://shieldcn.dev/badge/GitHub_Actions-Tool-2088ff.svg?logo=githubactions" />
-  <img alt="VS Code" src="https://shieldcn.dev/badge/VS_Code-Tool-007acc.svg?logo=visualstudiocode" />
-  <img alt="Visual Studio" src="https://shieldcn.dev/badge/Visual_Studio-Tool-5c2d91.svg?logo=visualstudio" />
-  <img alt="CMake" src="https://shieldcn.dev/badge/CMake-Tool-064f8c.svg?logo=cmake" />
-  <img alt="Qt 6" src="https://shieldcn.dev/badge/Qt_6-Tool-41cd52.svg?logo=qt" />
-  <img alt="Postman" src="https://shieldcn.dev/badge/Postman-Tool-ff6c37.svg?logo=postman" />
-  <img alt="REDCap" src="https://shieldcn.dev/badge/REDCap-Tool-9d2235.svg?logo=false" />
-</p>
+</details>
 
-### Databases
+<details>
+<summary><strong>systems, runtimes &amp; tools</strong></summary>
 
-<p align="center">
-  <img alt="PostgreSQL" src="https://shieldcn.dev/badge/PostgreSQL-Database-4169e1.svg?logo=postgresql" />
-  <img alt="MySQL" src="https://shieldcn.dev/badge/MySQL-Database-4479a1.svg?logo=mysql" />
-</p>
+<div align="center">
+  <p><strong>systems and runtimes</strong></p>
+  <img alt="Linux" src="https://shieldcn.dev/badge/linux-system-fcc624.svg?variant=secondary&amp;logo=linux&amp;color=fcc624">
+  <img alt="Windows" src="https://shieldcn.dev/badge/windows-system-0078d4.svg?variant=secondary&amp;logo=windows&amp;color=0078d4">
+  <img alt="WebAssembly" src="https://shieldcn.dev/badge/webassembly-runtime-654ff0.svg?variant=secondary&amp;logo=webassembly&amp;color=654ff0">
+  <img alt="Bun" src="https://shieldcn.dev/badge/bun-runtime-fbf0df.svg?variant=secondary&amp;logo=bun&amp;color=fbf0df">
+  <img alt="Roblox" src="https://shieldcn.dev/badge/roblox-platform-111111.svg?variant=secondary&amp;logo=roblox&amp;color=111111">
+</div>
 
-## Connect
+<div align="center">
+  <p><strong>development tools</strong></p>
+  <img alt="Git" src="https://shieldcn.dev/badge/git-tool-f05032.svg?variant=secondary&amp;logo=git&amp;color=f05032">
+  <img alt="GitHub" src="https://shieldcn.dev/badge/github-tool-181717.svg?variant=secondary&amp;logo=github&amp;color=181717">
+  <img alt="GitHub Actions" src="https://shieldcn.dev/badge/github_actions-tool-2088ff.svg?variant=secondary&amp;logo=githubactions&amp;color=2088ff">
+  <img alt="VS Code" src="https://shieldcn.dev/badge/vs_code-tool-007acc.svg?variant=secondary&amp;logo=visualstudiocode&amp;color=007acc">
+  <img alt="Visual Studio" src="https://shieldcn.dev/badge/visual_studio-tool-5c2d91.svg?variant=secondary&amp;logo=visualstudio&amp;color=5c2d91">
+  <img alt="CMake" src="https://shieldcn.dev/badge/cmake-tool-064f8c.svg?variant=secondary&amp;logo=cmake&amp;color=064f8c">
+  <img alt="Qt 6" src="https://shieldcn.dev/badge/qt_6-tool-41cd52.svg?variant=secondary&amp;logo=qt&amp;color=41cd52">
+  <img alt="Postman" src="https://shieldcn.dev/badge/postman-tool-ff6c37.svg?variant=secondary&amp;logo=postman&amp;color=ff6c37">
+  <img alt="REDCap" src="https://shieldcn.dev/badge/redcap-tool-9d2235.svg?variant=secondary&amp;logo=false&amp;color=9d2235">
+</div>
 
-<p align="center">
-  <a href="https://discord.com/users/584894715917369349"><img alt="Discord" src="https://shieldcn.dev/badge/Discord-Connect-5865f2.svg?logo=discord" /></a>
-  <a href="https://x.com/Kooraseru"><img alt="X" src="https://shieldcn.dev/badge/X-Follow-111111.svg?logo=x" /></a>
-  <a href="https://www.youtube.com/@Kooraseru"><img alt="YouTube" src="https://shieldcn.dev/badge/YouTube-Watch-ff0000.svg?logo=youtube" /></a>
-  <a href="https://devforum.roblox.com/u/kooraseru/summary"><img alt="Roblox" src="https://shieldcn.dev/badge/Roblox-Profile-111111.svg?logo=roblox" /></a>
-</p>
+<div align="center">
+  <p><strong>databases</strong></p>
+  <img alt="PostgreSQL" src="https://shieldcn.dev/badge/postgresql-database-4169e1.svg?variant=secondary&amp;logo=postgresql&amp;color=4169e1">
+  <img alt="MySQL" src="https://shieldcn.dev/badge/mysql-database-4479a1.svg?variant=secondary&amp;logo=mysql&amp;color=4479a1">
+</div>
 
-<p align="center">
-  <img alt="GitHub commit history" src="https://shieldcn.dev/chart/github/commits/kooraseru.svg?theme=purple&bg=transparent&border=false&logo=false" />
-</p>
+</details>
 
-## Sponsors
+## questionable financial decisions
 
-Thank you to everyone who has supported my work.
+<div align="center">
+  <p>thank u to everyone who has helped me pursu higher education!!</p>
+  <!-- Historical public sponsors; do not remove when a sponsorship expires. -->
+  <a href="https://github.com/rowboat85e-collab"><img alt="rowboat85e-collab" title="rowboat85e-collab" src="https://wsrv.nl/?url=github.com%2Frowboat85e-collab.png%3Fsize%3D128&amp;w=96&amp;h=96&amp;fit=cover&amp;mask=circle&amp;output=png" width="48" height="48"></a>
+  <a href="https://github.com/kaefcodes"><img alt="kaefcodes" title="kaefcodes" src="https://wsrv.nl/?url=github.com%2Fkaefcodes.png%3Fsize%3D128&amp;w=96&amp;h=96&amp;fit=cover&amp;mask=circle&amp;output=png" width="48" height="48"></a>
+  <p><sub>all-time public sponsors</sub></p>
+</div>
 
-<p align="center">
-  <a href="https://github.com/rowboat85e-collab"><img alt="rowboat85e-collab" src="https://github.com/rowboat85e-collab.png?size=64" width="48" height="48" /></a>
-  <a href="https://github.com/kaefcodes"><img alt="kaefcodes" src="https://github.com/kaefcodes.png?size=64" width="48" height="48" /></a>
-</p>
+<div align="center">
+  <!-- Sponsor -->
+  <a href="https://github.com/sponsors/Kooraseru"><img alt="sponsor" src="https://shieldcn.dev/badge/sponsor-plz%20im%20broke-d92f45.svg?variant=secondary&amp;color=d92f45&amp;logo=githubsponsors"></a>
+</div>
 
-<p align="center">
-  <a href="https://github.com/rowboat85e-collab">rowboat85e-collab</a> · <a href="https://github.com/kaefcodes">kaefcodes</a>
-</p>
+## activity
+
+<div align="center">
+  <img alt="github commit history" src="https://shieldcn.dev/chart/github/commits/kooraseru.svg?theme=purple&amp;bg=transparent&amp;border=false&amp;logo=false" width="100%">
+</div>
+
+---
+
+<div align="center">
+  <!-- Discord -->
+  <a href="https://discord.com/users/584894715917369349"><img alt="discord" src="https://shieldcn.dev/badge/discord-bother%20me-5865f2.svg?variant=secondary&amp;color=5865f2&amp;logo=discord"></a>
+  <!-- X -->
+  <a href="https://x.com/Kooraseru"><img alt="x" src="https://shieldcn.dev/badge/x-observe%20me-484f58.svg?variant=secondary&amp;color=484f58&amp;logo=x"></a>
+  <!-- YouTube -->
+  <a href="https://www.youtube.com/@Kooraseru"><img alt="youtube" src="https://shieldcn.dev/badge/youtube-watch%20stuff-c94c46.svg?variant=secondary&amp;color=c94c46&amp;logo=youtube"></a>
+  <!-- Roblox -->
+  <a href="https://devforum.roblox.com/u/kooraseru/summary"><img alt="roblox devforum" src="https://shieldcn.dev/badge/devforum-read%20my%20yapping-79a9d7.svg?variant=secondary&amp;color=79a9d7&amp;logo=roblox"></a>
+</div>
+
+<div align="center">
+  <sub>thank u for visiting!!</sub>
+</div>
