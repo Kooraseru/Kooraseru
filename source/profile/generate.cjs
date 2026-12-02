@@ -7,7 +7,7 @@ const generate = function(library,avatar){
  const colors=["#e6ae64","#ad94d5","#db858e","#a3b27d","#82aade"];const styles=[],shapes=[];
  for(let i=0;i<40;i++){const side=i%2;const color=colors[i%colors.length];let samples=[];const ctx={clearRect(){},beginPath(){},closePath(){},fill(){},ellipse(x,y,rx,ry,rotation){samples.push({x,y,rotation});}};const canvas={width,height,getContext:()=>ctx};const fire=module.exports.create(canvas,{resize:false,useWorker:false});fire({particleCount:1,angle:side?135:45,spread:45,startVelocity:19,decay:.945,gravity:.48,ticks,scalar:.7,shapes:["circle"],colors:[color],origin:{x:side?.955:.045,y:.9}});let n=0;while(queue.length&&n++<ticks+3)queue.shift()();if(samples.length!==ticks)throw Error(`Unexpected canvas-confetti sample count ${samples.length}`);const keys=samples.filter((_,j)=>j%10===0||j===samples.length-1).map(p=>{const j=samples.indexOf(p);return `${(100*j/(ticks-1)).toFixed(2)}%{transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${(p.rotation*180/Math.PI).toFixed(1)}deg);opacity:${Math.min(1,(ticks-1-j)/25).toFixed(2)}}`}).join("");styles.push(`@keyframes p${i}{${keys}}`);const shape=i%3===0?`<circle r="2.5" fill="${color}"/>`:`<rect x="-2.3" y="-4" width="4.6" height="8" rx=".7" fill="${color}"/>`;shapes.push(`<g class="particle" style="animation:p${i} 2.5s linear ${(-((i*0.317)%2.5)).toFixed(3)}s infinite">${shape}</g>`);}
  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="240" viewBox="0 0 800 240" role="img" aria-labelledby="title">
- <title id="title">hoi!! i'm kooraseru — computer science and computer engineering student</title>
+ <title id="title">hello there, I'm kooraseru — computer science and computer engineering student</title>
  <!-- Particle trajectories sampled from canvas-confetti (https://github.com/catdad/canvas-confetti). -->
  <defs>
   <filter id="shadow" x="-10%" y="-25%" width="120%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity=".42"/></filter>
@@ -23,9 +23,9 @@ const generate = function(library,avatar){
  <g clip-path="url(#card)" aria-hidden="true">${shapes.join("\n")}</g>
  <circle cx="400" cy="70" r="36" fill="#5b4140"/>
  <image x="364" y="34" width="72" height="72" xlink:href="data:image/webp;base64,${avatar}" clip-path="url(#avatar)"/>
- <text x="400" y="145" font-size="30" font-weight="700" fill="#f4f4f5">hoi!! i'm kooraseru</text>
+ <text x="400" y="145" font-size="30" font-weight="700" fill="#f4f4f5">hello there, I'm kooraseru</text>
  <text x="400" y="174" font-size="15" font-weight="500" fill="#b9b9bf">computer science &amp; computer engineering student</text>
- <text x="400" y="197" font-size="13" fill="#9999a1">i make software. sometimes it even works.</text>
+ <text x="400" y="197" font-size="13" fill="#9999a1">I make software. sometimes it even works.</text>
 </svg>\n`;
 };
 const library = fs.readFileSync('source/website/shared/js/confetti.js','utf8');

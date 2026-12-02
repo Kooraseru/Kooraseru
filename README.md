@@ -1,11 +1,11 @@
 <!-- Profile header -->
 <div align="center">
-  <img src="content/images/profile/welcome.svg" width="100%" alt="hoi!! i'm kooraseru — computer science and computer engineering student; i make software. sometimes it even works.">
+  <img src="content/images/profile/welcome.svg" width="100%" alt="hello there, I'm kooraseru – computer science and computer engineering student">
 </div>
 
 <div align="center">
   <!-- Sponsor -->
-  <a href="https://github.com/sponsors/Kooraseru"><img alt="sponsor" src="https://shieldcn.dev/badge/sponsor-pay%204%20colleg-d92f45.svg?variant=secondary&amp;color=d92f45&amp;logo=githubsponsors"></a>
+  <a href="https://github.com/sponsors/Kooraseru"><img alt="sponsor" src="https://shieldcn.dev/badge/sponsor-questionable%20financial%20decisions-d92f45.svg?variant=secondary&amp;color=d92f45&amp;logo=githubsponsors"></a>
   <!-- Website -->
   <a href="https://kooraseru.com"><img alt="website" src="https://shieldcn.dev/badge/website-look%20at%20my%20stuff-79a9d7.svg?variant=secondary&amp;color=79a9d7&amp;logo=lu%3AGlobe"></a>
   <!-- GitHub organization -->
@@ -16,24 +16,36 @@
 
 ## about me
 
-i'm currently pursuing two degrees in computer science and computer engineering. i build client software, open-source developer tools, backend systems, and cross-platform applications from design through delivery.
+I'm a computer science & computer engineering student who has managed to turn a significant portion of my free time into writing software.
 
-most of what i make is <mark>free and open source</mark>. my business model is apparently to spend money making things and then give them away.
+most of my projects fall into a few categories:
+1. systems programming and developer tooling
+2. backend infrastructure and automation
+3. client software and cross-platform applications
+4. occasionally questioning my understanding of the Roblox engine
 
-<sub>this is why the computer science student is not also a business student.</sub>
+> [!NOTE]
+> most of what I make is <mark>free and open source</mark>. you don't need to sponsor me to use it, and I'd rather you actually find something useful in the stuff I make.
 
 ## things i've made
 
-| project | what it does |
-| :--- | :--- |
-| [registry](https://github.com/Kooraseru-Hub/Registry) | typed module lookup for roblox luau |
-| [networker](https://github.com/Kooraseru-Hub/Networker) | networking and serialization for roblox |
-| [documentation](https://github.com/Kooraseru-Hub/Documentation) | a creator hub-style documentation renderer |
-| [ci-packages](https://github.com/Kooraseru-Hub/CI-Packages) | reusable ci and release tooling |
-| [vscode-editor-columns](https://github.com/Kooraseru/vscode-editor-columns) | workbench and editor customization |
-| [clinical trials lookup](https://github.com/Kooraseru/Clinical-Trials-Lookup) | clinical-trials data tooling |
+<div align="center">
+<table align="center">
+<thead>
+  <tr><th align="center">project</th><th align="center">what it does</th></tr>
+</thead>
+<tbody>
+  <tr><td align="left"><a href="https://github.com/Kooraseru-Hub/Registry">registry</a></td><td align="left">typed module lookup for roblox luau</td></tr>
+  <tr><td align="left"><a href="https://github.com/Kooraseru-Hub/Networker">networker</a></td><td align="left">networking and serialization for roblox</td></tr>
+  <tr><td align="left"><a href="https://github.com/Kooraseru-Hub/Documentation">documentation</a></td><td align="left">a creator hub-style documentation renderer</td></tr>
+  <tr><td align="left"><a href="https://github.com/Kooraseru-Hub/CI-Packages">ci-packages</a></td><td align="left">reusable ci and release tooling</td></tr>
+  <tr><td align="left"><a href="https://github.com/Kooraseru/vscode-editor-columns">vscode-editor-columns</a></td><td align="left">workbench and editor customization</td></tr>
+  <tr><td align="left"><a href="https://github.com/Kooraseru/Clinical-Trials-Lookup">clinical trials lookup</a></td><td align="left">clinical-trials data tooling</td></tr>
+</tbody>
+</table>
+</div>
 
-<sub>there's more on [my website](https://kooraseru.com). i have a problem.</sub>
+<div align="center"><sub>the rest of my projects are on <a href="https://kooraseru.com">my website</a>.</sub></div>
 
 ## things i use
 
@@ -110,10 +122,10 @@ most of what i make is <mark>free and open source</mark>. my business model is a
 
 </details>
 
-## questionable financial decisions
+## sponsors
 
 <div align="center">
-  <p>thank u to everyone who has helped me pursu higher education!!</p>
+  <p>thank you to everyone who's supported my work.</p>
   <!-- Historical public sponsors; do not remove when a sponsorship expires. -->
   <a href="https://github.com/rowboat85e-collab"><img alt="rowboat85e-collab" title="rowboat85e-collab" src="https://wsrv.nl/?url=github.com%2Frowboat85e-collab.png%3Fsize%3D128&amp;w=96&amp;h=96&amp;fit=cover&amp;mask=circle&amp;output=png" width="48" height="48"></a>
   <a href="https://github.com/kaefcodes"><img alt="kaefcodes" title="kaefcodes" src="https://wsrv.nl/?url=github.com%2Fkaefcodes.png%3Fsize%3D128&amp;w=96&amp;h=96&amp;fit=cover&amp;mask=circle&amp;output=png" width="48" height="48"></a>
@@ -122,8 +134,15 @@ most of what i make is <mark>free and open source</mark>. my business model is a
 
 <div align="center">
   <!-- Sponsor -->
-  <a href="https://github.com/sponsors/Kooraseru"><img alt="sponsor" src="https://shieldcn.dev/badge/sponsor-plz%20im%20broke-d92f45.svg?variant=secondary&amp;color=d92f45&amp;logo=githubsponsors"></a>
+  <a href="https://github.com/sponsors/Kooraseru"><img alt="sponsor" src="https://shieldcn.dev/badge/sponsor-support%20my%20work-d92f45.svg?variant=secondary&amp;color=d92f45&amp;logo=githubsponsors"></a>
 </div>
+
+> [!NOTE]
+> sponsorship is entirely optional. if your sponsorship is public, you'll be permanently credited here, even after it expires.
+
+- [x] sponsor badge on your GitHub profile (while eligible)
+- [x] permanent recognition here
+- [x] the satisfaction of having subsidized my questionable use of free time
 
 ## activity
 
@@ -145,5 +164,5 @@ most of what i make is <mark>free and open source</mark>. my business model is a
 </div>
 
 <div align="center">
-  <sub>thank u for visiting!!</sub>
+  <sub>anywho, thanks for stopping by.</sub>
 </div>
