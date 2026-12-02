@@ -92,5 +92,17 @@ Computer Science and Computer Engineering student. I build client software, open
 
 <p align="center">
   <img alt="GitHub commit history" src="https://shieldcn.dev/chart/github/commits/kooraseru.svg?theme=purple&bg=transparent&border=false&logo=false" />
-  <img alt="Sponsors" src="https://shieldcn.dev/sponsors/kooraseru.svg?title=false&preset=transparent&mode=dark&border=false" />
+</p>
+
+## Sponsors
+
+Thank you to everyone who has supported my work.
+
+<p align="center">
+  <a href="https://github.com/rowboat85e-collab"><img alt="rowboat85e-collab" src="https://github.com/rowboat85e-collab.png?size=64" width="48" height="48" /></a>
+  <a href="https://github.com/kaefcodes"><img alt="kaefcodes" src="https://github.com/kaefcodes.png?size=64" width="48" height="48" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/rowboat85e-collab">rowboat85e-collab</a> · <a href="https://github.com/kaefcodes">kaefcodes</a>
 </p>

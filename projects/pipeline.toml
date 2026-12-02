@@ -3,6 +3,8 @@ title = "Pipeline"
 description = "Client-server networking middleware for serialization, validation, and structured communication."
 details = "Client-server networking middleware for serialization, validation, and structured communication."
 status = "released"
+# Public repository creation month; earliest verified date for this project.
+startDate = "2026-04"
 tags = ["Luau", "Networking"]
 link = "https://github.com/Kooraseru-Hub/Pipeline"
 # image = "public/images/portfolio/example.png"

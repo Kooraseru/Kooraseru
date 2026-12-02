@@ -3,6 +3,8 @@ title = "vscode-columns"
 description = "Extends VS Code editor behavior through workbench and renderer integration with a local WebSocket bridge."
 details = "Extends VS Code editor behavior through workbench and renderer integration with a local WebSocket bridge."
 status = "released"
+# Public repository creation month; earliest verified date for this project.
+startDate = "2026-09"
 tags = ["TypeScript", "VS Code", "WebSocket"]
 link = "https://github.com/Kooraseru/vscode-editor-columns"
 # image = "public/images/portfolio/example.png"

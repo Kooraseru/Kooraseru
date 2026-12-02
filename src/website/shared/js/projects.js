@@ -54,34 +54,29 @@
         const list = state.projects.filter(project => !query || [
             project.title, project.description, project.details, ...(project.tags || [])
         ].some(value => String(value || '').toLocaleLowerCase().includes(query)));
-        switch (state.sortOrder) {
-            case 'newest':
-                return list.sort((a, b) => {
-                    const aDate = parseDate(a.startDate);
-                    const bDate = parseDate(b.startDate);
-                    return bDate - aDate;
-                });
-            case 'oldest':
-                return list.sort((a, b) => {
-                    const aDate = parseDate(a.startDate);
-                    const bDate = parseDate(b.startDate);
-                    return aDate - bDate;
-                });
-            case 'active':
-                return list.sort((a, b) => {
-                    if (a.status === 'active' && b.status !== 'active') return -1;
-                    if (b.status === 'active' && a.status !== 'active') return 1;
-                    return parseDate(b.startDate) - parseDate(a.startDate);
-                });
-            default:
-                return list;
-        }
+        return list.sort((a, b) => {
+            if (state.sortOrder === 'active') {
+                const statusOrder = Number(b.status === 'active') - Number(a.status === 'active');
+                if (statusOrder) return statusOrder;
+            }
+
+            const aDate = parseDate(a.startDate);
+            const bDate = parseDate(b.startDate);
+            if (aDate === null && bDate !== null) return 1;
+            if (bDate === null && aDate !== null) return -1;
+            if (aDate !== null && bDate !== null && aDate !== bDate) {
+                return state.sortOrder === 'oldest' ? aDate - bDate : bDate - aDate;
+            }
+
+            return a.id.localeCompare(b.id, 'en', { numeric: true });
+        });
     }
 
     function parseDate(dateStr) {
-        if (!dateStr) return 0;
-        const [year, month] = dateStr.split('-').map(Number);
-        return year * 12 + (month || 1);
+        if (typeof dateStr !== 'string') return null;
+        const match = /^(\d{4})(?:-(0[1-9]|1[0-2]))?$/.exec(dateStr);
+        if (!match) return null;
+        return Number(match[1]) * 12 + Number(match[2] || 1);
     }
 
     function formatDate(dateStr, isActive) {
