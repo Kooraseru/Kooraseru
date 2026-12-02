@@ -1,6 +1,0 @@
-{
-  "$schema": "../../../schemas/publishing/devforum.schema.json",
-  "enabled": false,
-  "content": "content/devforum/main",
-  "destination": null
-}

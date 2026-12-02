@@ -1,17 +1,3 @@
-# Personal profile migration
+# Personal repository migration
 
-Template's pinned source commit is the first parent of the migration commit.
-The old profile branch is its second parent, preserving history and allowing
-a normal fast-forward push. No KERO state or old CI workflows are imported.
-
-The profile README, website, catalogs, confetti, and design package source
-are retained. The contact Worker moves to source/contact; update Cloudflare
-Builds' root directory only when switching production to the new layout.
-The old design release implementation is retained under source/design-release
-as migration input; adapt it to Template's publishing records before running it.
-
-Template example projects, publication settings, rules and shared dependency
-configuration are upstream defaults, not production-ready personal repository
-settings. Configure them for this repository before opening a PR or enabling
-publication. Shared Cloudflare previews are disabled. Keep the profile README
-on the public default branch. No organization credentials are assumed.
+Template is the actual first parent of the migration. Native CI validates the website and design package; publication is explicit and default-branch-only. No shared organization credentials or preview deployment are required. The contact Worker root changes to `source/contact` at cutover; update the Cloudflare Builds production settings then. The original design release and tag are preserved. Existing website styling is intentionally unchanged until the redesign.

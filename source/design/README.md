@@ -1,9 +1,7 @@
 # Kooraseru web design system
 
 This directory is the editable source for the site's shared visual language.
-The website build copies it to `.heap/pages/design/`. The repository-specific
-contract and migration history live under `.kero/data/product/design-system/`
-and `.kero/data/project/`.
+The website build copies it to `build/github/pages/design/`.
 
 ## Entry points
 
@@ -35,7 +33,7 @@ generates the browser's allowed theme names and the home selector options.
 
 ## GitHub package
 
-`design/` is the npm package `@kooraseru/design`. This website still builds
+`source/design/` is the npm package `@kooraseru/design`. This website still builds
 from these source files directly, so preview and Pages do not need a package
 registry or network download.
 
@@ -53,9 +51,4 @@ entry point. GitHub Packages requires authentication to install npm packages,
 including public ones. Keep the token in your environment or CI secret, never
 in a committed `.npmrc`.
 
-To release a new version, add its ID and authored notes under `releases/`.
-The workflow generates the changelog from those records. A push to
-`main` validates the archive and publishes the newest listed release. The
-source `package.json` uses `0.0.0`; the release list supplies the published
-version. GitHub makes a new package private by default; set its visibility to
-public in package settings if it should be available to everyone.
+To release a new version, add a directory under `releases/` containing `release.json` and `notes.md` (see `config/publishing/releases/README.md`). The design package is assembled in `build/artifacts/design/`, with its version and changelog generated from those records. Use the Publish workflow's `design` target on the default branch to publish the package and GitHub release. Existing versions are preserved. The source package uses `0.0.0`; the release record is the only version source.

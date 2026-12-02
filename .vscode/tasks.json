@@ -14,6 +14,25 @@
         "cwd": "${workspaceFolder}"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Website: Build preview",
+      "type": "process",
+      "command": "lune",
+      "args": [
+        "run",
+        "source/website/scripts/build_site.luau"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Design: Build package",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "source/design-tools/package.cjs"
+      ],
+      "problemMatcher": []
     }
   ]
 }

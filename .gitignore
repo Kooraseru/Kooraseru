@@ -36,3 +36,7 @@
 
 # Generated organization rulebook; edit the canonical organization repository.
 /rules/
+
+# Contact Worker development credentials
+/source/contact/.dev.vars*
+/source/contact/.env*

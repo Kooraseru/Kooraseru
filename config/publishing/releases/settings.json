@@ -2,10 +2,8 @@
   "release": {
     "on_existing": "skip",
     "source": "HEAD",
-    "assets": [
-      "build/artifacts/application/*.exe"
-    ],
-    "format": "semver",
+    "assets": [],
+    "format": "calver",
     "prerelease_identifier": "pre",
     "allow_build_metadata": false
   }

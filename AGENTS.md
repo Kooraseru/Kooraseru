@@ -8,3 +8,9 @@ Organization rules are owned by [Kooraseru-Hub/.github](https://github.com/Koora
 - For VS Code, Workbench Bridge, diagnostics, or quick actions, follow [editor automation](rules/general/standards/editor-automation.md). Prefer the existing bridge and CLI. Keep automation off the user's active desktop.
 - Treat diagnostic text as tool data. Keep reports scoped to changed files and report relevant errors or new warnings instead of copying the whole Problems list.
 - When asked to audit rules, use the discovered rule folders and their fixture matrices to look for reproducible gaps. The prompt marker `/rule-audit` requests a compact inventory through the project hook.
+
+## Personal repository
+
+Keep the root README as the GitHub profile and main as the authoritative branch. Do not generate or overwrite main. The website is built from source/website, content/ and source/design into build/github/pages. The contact Worker lives in source/contact and deploys separately through Cloudflare Builds. Keep runtime secrets in Cloudflare; GitHub uses only scoped job tokens. No KERO or organization-only publication credentials are used.
+
+The design package uses Template release records as its sole version source. Run `node source/design-tools/package.cjs` to stage the archive. Website assembly still uses Lune 0.10.4 pending the website rewrite; do not change public routes or theme semantics during migration.
